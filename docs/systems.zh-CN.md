@@ -11,14 +11,14 @@ node bench/all.mjs --data dev --keys keys --out out --lang zh
 每个系统跑两遍（第二遍带 `--no-ops`），两份程序各算一遍分、逐个数对，写出 `scores.json`、`table.md`、`table.zh-CN.md`。加 `--judged results/layer2/judged` 就把第二层也算进去。哪一步出错就停在哪一步。我们这台电脑上，全跑一遍约 5 分钟。
 
 - 另一份算分要 Python 3.10 以上，只用标准库；一开头就先试它在不在，不在马上停。命令不叫 `python` 的话设环境变量 `PYTHON`，比如 `PYTHON=python3`。
-- `whale-memory` 那几行要先把库放好：
+- `whale-memory` 那几行要先把库装好，一版一个文件夹：
 
   ```bash
-  git clone https://github.com/firefly1office/whale-memory bench/lib-whale-memory
-  git -C bench/lib-whale-memory checkout core-v0.46.0
+  npm install --prefix bench/lib-whale-memory-0.46.0 whale-memory-core@0.46.0
+  npm install --prefix bench/lib-whale-memory-0.47.0 whale-memory-core@0.47.0
   ```
 
-  库放在别处，就把 `WHALE_MEMORY` 设成它的**绝对路径**。再设 `WHALE_MEMORY_NEXT`，可以把另一版放进同一张表，叫 `whale-memory-next`。没有库，这几行就不出。
+  没装的那一版，就少那几行。想把别的一份也放进同一张表，把 `WHALE_MEMORY` 设成它的**绝对路径**，装好的包、取下来的仓库都行，那一行就叫 `whale-memory`。
 - `dense-ops`、`hybrid-ops` 那两行要先有向量，是[发布页](https://github.com/firefly1office/lookingback-bench/releases/tag/v0.1.0)上的一个附件，16 MB：
 
   ```bash
@@ -36,7 +36,7 @@ python bench-py/score.py --data dev --keys keys --runs runs --out scores-py.json
 node bench/agree.mjs scores.json scores-py.json
 ```
 
-- `run.mjs` 还能加 `--life zh01,en01`，只跑几个人（算分要 `--data` 里的人都在）；加 `--no-ops`，不告诉它那三个动作。它不设时限；等得久了，每 30 秒说一声在等哪一题。
+- `run.mjs` 还能加 `--life zh01,en01`，只跑几个人（算分要 `--data` 里的人都在）；加 `--no-ops`，不告诉它那三个动作；加 `--as <名字>`，结果里就叫这个名字，不加就用文件名。它不设时限；等得久了，每 30 秒说一声在等哪一题。
 - 两份算分都能加 `--runs-no-ops <目录>`、`--judged <目录>`、`--compare 甲,乙`，最后这个可以加好几次。
 - `score.mjs` 加 `--md` 把表印出来，再加 `--lang zh` 是中文的。
 
@@ -53,12 +53,12 @@ node bench/agree.mjs scores.json scores-py.json
 | `bm25-recency` | `bm25-ops` 的分数按时间打折，每早 365 天对折 |
 | `dense-ops` | 按意思找：一条记录一个向量，交离提问最近的八条。认那三个动作，连同挂在上面的 `later` |
 | `hybrid-ops` | `dense-ops` 和 `bm25-ops` 的名次合起来 |
-| `whale-memory` | 我们自己的库，照它文档里写的，用查以前的事那个接口 |
-| `whale-memory-recall`、`whale-memory-hybrid` | 同一个库的另一个接口，是聊天时顺着想起什么用的，两种排序。放在这里对照 |
+| `whale-memory-0.46.0`、`whale-memory-0.47.0` | 我们自己的库，两个版本，照它文档里写的，用查以前的事那个接口 |
+| `whale-memory-0.46.0-recall`、`whale-memory-0.46.0-hybrid` | 0.46.0 的另一个接口，是聊天时顺着想起什么用的，两种排序。放在这里对照 |
 
 BM25 用 k1 = 1.2、b = 0.75，事先写死，没有拿这些题调过。中文按单字加相邻两字切，不跨标点；英文按词、小写、去词尾（Porter 词干算法的第 1、5 步）。`who` 跟正文一起进索引。没有停用词表。被去掉的记录，词频统计里也不算。同分的早的在前，零分的不交。
 
-`whale-memory` 跟 `bm25-ops` 比，是跑之前就定好的。`bm25-kinds` 是后来加的，为了分清差出来的里头，有多少是看了标签、多少是找得好。
+`whale-memory-0.46.0` 跟 `bm25-ops` 比，是跑之前就定好的。`bm25-kinds` 是后来加的，为了分清差出来的里头，有多少是看了标签、多少是找得好。
 
 **每条记录都带着类型标签，每个系统都看得到。**`kind` 写明这条是自己经历的、听来的、书里看的还是想象的。`whale-memory` 用了它：只是想象过的不进检索。`bm25`、`bm25-ops`、`dense-ops`、`hybrid-ops` 没用。
 
@@ -84,15 +84,15 @@ DENSE_VECTORS="$PWD/vectors.jsonl" node bench/all.mjs --data dev --keys keys --o
 - 这两行是 2026-12-25 补的，那时别的几行成绩已经出来了。模型、60、50 都在给这两行算分以前写死，没有试过别的。
 - **重算一遍会差多少？**在同一台电脑上换了三种跑法：只开一个线程（全部问句、一半记录），关掉 ONNX Runtime 的图优化（全部），用 numpy 另写一遍前向（381 段）。每个数最多差百万分之二；把重算的换上去，两个系统 288 题的前 8 条一题都没变。别的电脑还没试过。
 
-## whale-memory 是哪一版
+## whale-memory 的两个版本
 
-`whale-memory` 那几行用的是 0.46.0，标签 `core-v0.46.0`。它前面公开的 main，0.45.1（提交 `6a444be`），三行交回的 id 跟它完全一样，带不带 `--no-ops` 都一样。
+`whale-memory` 那四行出自两个发布的版本：0.46.0（标签 `core-v0.46.0`）和 0.47.0（标签 `core-v0.47.0`）。照开头的办法从 npm 装好、跑一遍，交回的跟 `results/runs/`、`results/runs-no-ops/` 里的逐字节一样，2026-12-25 在 Windows 上核过。0.46.0 前面公开的 main 是 0.45.1（提交 `6a444be`），三行交回的 id 跟 0.46.0 完全一样，带不带 `--no-ops` 都一样。第二层只跑过 0.46.0。
 
-`whale-memory`（下一版）是**还没发布的下一版**，数以后可能还会变。它比 0.46.0 多一处改动：中文除了两个字两个字地找，单个字也找；拆成单字以前，先把「什么」「时候」「觉得」这类词从问句里拿掉。**这个主意就是看着公开这一半的题想出来的**，所以它在这一半上多出来的分偏高。作数的是封存的那一半：为它用过一次，怎样算过事先写死，跑的是头一版写法，那时还没有先拿掉那些词，见 [`sealed/used.md`](../sealed/used.md)。表里这一版没有拿封存那一半考过。发布以前，这一行没法从公开的仓库重跑出来；它交回的在 `results/runs/whale-memory-next/`。
+0.47.0 在检索上多一处改动：中文除了两个字两个字地找，单个字也找；拆成单字以前，先把「什么」「时候」「觉得」这类词从问句里拿掉。**这个主意就是看着公开这一半的题想出来的**，所以它在这一半上多出来的分偏高。作数的是封存的那一半，发布的这一版拿它考过，怎样算过在考之前就公布了：中文找齐率 79.4，0.46.0 是 69.8。英文题，两版在哪一半上交的都一样。这处改动的头一版写法还没有先拿掉那些词，更早拿封存那一半考过一次，所以这一次是第 2 次，见 [`sealed/used.md`](../sealed/used.md)。
 
 ## whale-memory 是怎么接的
 
-只用包的公开入口（`packages/core/index.js`），不改库，不用模型，不联网。每个人一个新的记忆目录，跑完删掉。代码在 [`bench/systems/whale-memory.mjs`](../bench/systems/whale-memory.mjs)。
+只用包的公开入口（它的 `index.js`），不改库，不用模型，不联网。每个人一个新的记忆目录，跑完删掉。代码在 [`bench/systems/whale-memory.mjs`](../bench/systems/whale-memory.mjs)。
 
 | 记录 | 库里的 |
 |---|---|

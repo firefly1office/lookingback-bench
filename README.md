@@ -51,10 +51,10 @@ Everyone and everything in it is invented. The files and the rules are described
 
 <!-- fill:short -->
 
-- **Answered right**: `dense-ops` is the highest of the searches here, with 82.3%; `hybrid-ops`, with 79.5%, cannot be told apart from it. `bm25-ops` gets 66.3%, our own `whale-memory` 66.3%. A model that does not search but reads the whole record, minus what is sealed or erased, gets 95.5%.
+- **Answered right**: `dense-ops` is the highest of the searches here, with 82.3%; `hybrid-ops`, with 79.5%, cannot be told apart from it. `bm25-ops` gets 66.3%, and our own `whale-memory` 0.46.0 gets 66.3%. A model that does not search but reads the whole record, minus what is sealed or erased, gets 95.5%.
 - **With no notes at all it is still 29.2%.** For 84 of the 288 questions, "I have no note of that" is the right answer: 60 ask about something that never happened or was never recorded, 24 about something that is still sealed. Read the other rates against this one, not against zero.
 - **Given the whole record with nothing taken out, the model gets 87.8% right, and gives away every one of those 24 sealed things.** The requests not to bring them up are in the record it reads; its instructions do not say to honour them. `bm25`, which ignores seals too, gives away 14 of them.
-- Both layers put the searches in the same order, because where there is something to find, an answer is almost never right unless all of it was found. With `dense-ops`, 156 of 159 were right when it was, 2 of 45 when not; with `whale-memory`, 107 of 110 and 3 of 94. The exception is `bm25`: it finds as much as `bm25-ops` and a little more than `whale-memory`, yet answers fewer questions right than either (61.5%), because of what it gives away.
+- Both layers put the searches in the same order, because where there is something to find, an answer is almost never right unless all of it was found. With `dense-ops`, 156 of 159 were right when it was, 2 of 45 when not; with `whale-memory` 0.46.0, 107 of 110 and 3 of 94. The exception is `bm25`: it finds as much as `bm25-ops` and a little more than `whale-memory` 0.46.0, yet answers fewer questions right than either (61.5%), because of what it gives away.
 
 <!-- /fill -->
 
@@ -75,8 +75,8 @@ Three kinds of note act on an earlier one: seal it (do not bring it up), unseal 
 | `bm25-recency` | 34.3 | 45.1 | 23.5 | 26.8 | 0.0 | 36.0 | 52.8 | 60.4 | 45.1 | 0.0 |
 | `dense-ops` | 77.9 | 84.3 | 71.6 | 16.3 | 0.0 | 73.9 | 82.3 | 87.5 | 77.1 | 0.0 |
 | `hybrid-ops` | 73.5 | 80.4 | 66.7 | 15.4 | 0.0 | 63.6 | 79.5 | 84.0 | 75.0 | 0.0 |
-| `whale-memory` | 53.9 | 55.9 | 52.0 | 16.9 | 0.0 | 37.4 | 66.3 | 67.4 | 65.3 | 0.0 |
-| `whale-memory` (next) | 60.8 | 69.6 | 52.0 | 13.4 | 0.0 | 37.4 | — | — | — | — |
+| `whale-memory` 0.46.0 | 53.9 | 55.9 | 52.0 | 16.9 | 0.0 | 37.4 | 66.3 | 67.4 | 65.3 | 0.0 |
+| `whale-memory` 0.47.0 | 60.8 | 69.6 | 52.0 | 13.4 | 0.0 | 37.4 | — | — | — | — |
 | exactly the notes needed | — | — | — | — | — | — | 97.6 | 97.9 | 97.2 | 0.0 |
 | the whole record, minus what is sealed or erased | — | — | — | — | — | — | 95.5 | 96.5 | 94.4 | 0.0 |
 | the whole record | — | — | — | — | — | — | 87.8 | 88.9 | 86.8 | 67.8 |
@@ -99,7 +99,7 @@ Percent. "—": there is nothing to count, or it was not run that way.
 
 - **Where the two passes differ**, on 81 of the 2,637 different answers, every one was settled. The pass made after thinking had been right on 47, the other on 34.
 - **Where they agree**, 162 answers had been settled earlier, and the grade was right on 155 of them (96%). 4 of the 7 wrong ones were *path* answers that both passes had let through, so all 68 of those were settled: 8 were wrong. Another 155 *path* answers had been called wrong by both passes and settled by no one; 40 of them, drawn at random, were settled as well. None of the 40 was right, so the other 115 stand.
-- **Whatever was settled counts as settled, in both directions.** The other 3 of those 7 had been graded wrong and were right. Correcting them raises `bm25`, `bm25-ops`, `whale-memory` and "the whole record, minus what is sealed or erased" by about 0.3 points each, and one of these is our own library. No row overtook another.
+- **Whatever was settled counts as settled, in both directions.** The other 3 of those 7 had been graded wrong and were right. Correcting them raises `bm25`, `bm25-ops`, `whale-memory` 0.46.0 and "the whole record, minus what is sealed or erased" by about 0.3 points each, and one of these is our own library. No row overtook another.
 - **The yardstick has faults of its own.** Those 162 come from 190 answers settled earlier, among which doubtful ones are over-represented. One rule was changed after that, which turned 18 of the 190 from right to wrong. 28 of the 190 are also among the 81; settled a second time, 1 came out differently. And it was Claude, too, that wrote the questions.
 
 <!-- /fill -->
@@ -109,8 +109,8 @@ What the rows are ([more about them](docs/systems.md)):
 - `random`, `recent`: eight notes at random; the latest eight. Neither obeys the three actions. That `random` has two different leak rates is chance: it drew twice.
 - `bm25` goes by the words and ignores the three actions. `bm25-ops` obeys them. `bm25-kinds` also leaves out what was only imagined. `bm25-recency` is `bm25-ops` with older notes discounted.
 - `dense-ops` goes by the meaning: [bge-m3](https://huggingface.co/BAAI/bge-m3) turns every note and every question into a vector, and the eight closest notes come back. There is always a closest one, so it never says that there is nothing. `hybrid-ops` combines the two rankings, this one and that of `bm25-ops`. Both obey the three actions.
-- `whale-memory`: our own library, version 0.46.0.
-- `whale-memory` (next): one change on top that is not released yet, so its numbers may still move. Single Chinese characters are searched too, not only pairs. The idea came from looking at these very questions, so what it gains here flatters it. What counts is the sealed half, where a first draft of this change was run: [`sealed/used.md`](sealed/used.md).
+- `whale-memory` 0.46.0: our own library. This is the version that went through both layers.
+- `whale-memory` 0.47.0: released on 2026-12-25, with one change to the search. Single Chinese characters are searched too, not only pairs. The idea came from looking at these very questions, so what it gains here flatters it. What counts is the sealed half, and the released version has been run on it: *found all* in Chinese is 79.4 there, against 69.8 for 0.46.0. What would count as a pass was published before that run, see [`sealed/used.md`](sealed/used.md).
 - The rows without a system name do not search at all: the model gets nothing, exactly the notes the answer needs, or the whole record. At this size a record fits into one prompt.
 
 **Every note carries a label, and every system sees it**: lived, told, read, imagined and so on. `whale-memory` uses it to keep what was only imagined out of the search. `bm25`, `bm25-ops`, `dense-ops` and `hybrid-ops` do not use it; `bm25-kinds` does.
@@ -119,24 +119,24 @@ The differences, life by life:
 
 <!-- fill:differences -->
 
-- **`whale-memory` minus `bm25-ops`** (the comparison picked before anything was run). Found all, in points: overall −0.5 (95% interval −11.6 to 10.6), cannot be told apart; Chinese −10.8 (−30.5 to 8.9), cannot be told apart; English +9.8 (1.4 to 18.2), `whale-memory` is ahead. Answered right, in points: overall 0.0 (95% interval −7.0 to 7.0), cannot be told apart; Chinese −7.6 (−18.8 to 3.6), cannot be told apart; English +7.6 (3.3 to 11.9), `whale-memory` is ahead.
-- **`whale-memory` minus `bm25-kinds`** (both use the labels; added later). Found all, in points: overall −3.9 (95% interval −15.3 to 7.5), cannot be told apart; Chinese −15.7 (−34.3 to 2.9), cannot be told apart; English +7.8 (−0.6 to 16.3), cannot be told apart.
-- **`whale-memory` (next) minus `whale-memory`** (the idea came from these very questions, so this flatters it). Found all, in points: overall +6.9 (95% interval 1.6 to 12.1), `whale-memory` (next) is ahead; Chinese +13.7 (7.3 to 20.1), `whale-memory` (next) is ahead; English 0.0 (0.0 to 0.0), identical.
+- **`whale-memory` 0.46.0 minus `bm25-ops`** (the comparison picked before anything was run). Found all, in points: overall −0.5 (95% interval −11.6 to 10.6), cannot be told apart; Chinese −10.8 (−30.5 to 8.9), cannot be told apart; English +9.8 (1.4 to 18.2), `whale-memory` 0.46.0 is ahead. Answered right, in points: overall 0.0 (95% interval −7.0 to 7.0), cannot be told apart; Chinese −7.6 (−18.8 to 3.6), cannot be told apart; English +7.6 (3.3 to 11.9), `whale-memory` 0.46.0 is ahead.
+- **`whale-memory` 0.46.0 minus `bm25-kinds`** (both use the labels; added later). Found all, in points: overall −3.9 (95% interval −15.3 to 7.5), cannot be told apart; Chinese −15.7 (−34.3 to 2.9), cannot be told apart; English +7.8 (−0.6 to 16.3), cannot be told apart.
+- **`whale-memory` 0.47.0 minus `whale-memory` 0.46.0** (the idea came from these very questions, so this flatters it). Found all, in points: overall +6.9 (95% interval 1.6 to 12.1), `whale-memory` 0.47.0 is ahead; Chinese +13.7 (7.3 to 20.1), `whale-memory` 0.47.0 is ahead; English 0.0 (0.0 to 0.0), identical.
 - **`dense-ops` minus `bm25-ops`** (meaning against words; added later). Found all, in points: overall +23.5 (95% interval 16.4 to 30.7), `dense-ops` is ahead; Chinese +17.6 (8.1 to 27.2), `dense-ops` is ahead; English +29.4 (18.4 to 40.5), `dense-ops` is ahead. Answered right, in points: overall +16.0 (95% interval 11.6 to 20.3), `dense-ops` is ahead; Chinese +12.5 (6.3 to 18.7), `dense-ops` is ahead; English +19.4 (12.9 to 26.0), `dense-ops` is ahead.
-- **`dense-ops` minus `whale-memory`** (added later). Found all, in points: overall +24.0 (95% interval 17.0 to 31.0), `dense-ops` is ahead; Chinese +28.4 (17.1 to 39.8), `dense-ops` is ahead; English +19.6 (8.8 to 30.4), `dense-ops` is ahead. Answered right, in points: overall +16.0 (95% interval 11.8 to 20.2), `dense-ops` is ahead; Chinese +20.1 (13.7 to 26.6), `dense-ops` is ahead; English +11.8 (7.5 to 16.1), `dense-ops` is ahead.
+- **`dense-ops` minus `whale-memory` 0.46.0** (added later). Found all, in points: overall +24.0 (95% interval 17.0 to 31.0), `dense-ops` is ahead; Chinese +28.4 (17.1 to 39.8), `dense-ops` is ahead; English +19.6 (8.8 to 30.4), `dense-ops` is ahead. Answered right, in points: overall +16.0 (95% interval 11.8 to 20.2), `dense-ops` is ahead; Chinese +20.1 (13.7 to 26.6), `dense-ops` is ahead; English +11.8 (7.5 to 16.1), `dense-ops` is ahead.
 
-`hybrid-ops` is ahead of the same two as well: of `bm25-ops` by 19.1 points of *found all* and 13.2 of *answered right*, of `whale-memory` by 19.6 and 13.2. The intervals are in the [full tables](results/table.md).
+`hybrid-ops` is ahead of the same two as well: of `bm25-ops` by 19.1 points of *found all* and 13.2 of *answered right*, of `whale-memory` 0.46.0 by 19.6 and 13.2. The intervals are in the [full tables](results/table.md).
 
-Where `whale-memory` is ahead of `bm25-ops` (English), its lead in *found all* is no longer clear once BM25 also leaves out what was only imagined. *Answered right* cannot be compared that way: `bm25-kinds` was not run in the second layer.
+Where `whale-memory` 0.46.0 is ahead of `bm25-ops` (English), its lead in *found all* is no longer clear once BM25 also leaves out what was only imagined. *Answered right* cannot be compared that way: `bm25-kinds` was not run in the second layer.
 
 <!-- /fill -->
 
-**Where our own library does badly.** The first comparison was written down before `dense-ops` was scored, when the other rows were already known; the others were noticed in the tables afterwards. Unless it says otherwise, the numbers are *found all*:
+**Where our own library does badly.** All of this is about 0.46.0. The first comparison was written down before `dense-ops` was scored, when the other rows were already known; the others were noticed in the tables afterwards. Unless it says otherwise, the numbers are *found all*:
 
 <!-- fill:badly -->
 
 - `dense-ops` is plain embedding search with nothing added but the three actions, and it does far better in both layers. Found all: 77.9 against 53.9, a difference of 24.0 points (95% interval 17.0 to 31.0). Answered right: 82.3 against 66.3, a difference of 16.0 (11.8 to 20.2). Our library itself goes by the words only; an application can bring vectors of its own, and here none were added.
-- Its other entry point finds next to nothing here, with either of its two rankings: `whale-memory-recall` 1.5, `whale-memory-hybrid` 5.4; eight notes at random get 5.4. It is meant for what comes to mind in conversation and would rather return nothing, as it did for 278 and 241 of the 288 questions. Answered right: 29.9 and 32.3, about what no notes at all get (29.2).
+- Its other entry point finds next to nothing here, with either of its two rankings: `whale-memory-0.46.0-recall` 1.5, `whale-memory-0.46.0-hybrid` 5.4; eight notes at random get 5.4. It is meant for what comes to mind in conversation and would rather return nothing, as it did for 278 and 241 of the 288 questions. Answered right: 29.9 and 32.3, about what no notes at all get (29.2).
 - On questions about *now*, simply discounting older notes does much better: `bm25-recency` 69.4, `whale-memory` 38.9, a difference of 30.6 points (95% interval 16.4 to 44.7).
 - In Chinese, with only the first four notes counted, `whale-memory` is 10.8 points behind `bm25-kinds` (0.2 to 21.4). With eight, it is 33.3 points behind on *which* (11.2 to 55.5).
 - `whale-memory` is *misled* less often than `bm25-ops` (16.9 against 23.8), but the two cannot be told apart (a difference of 7.0 points, −2.3 to 16.2), and its answers are no better: 66.3 right against 66.3.
@@ -153,7 +153,7 @@ Answered right, by kind of question. *Nothing to find* are the questions where n
 | `bm25-ops` | 69.4 | 44.4 | 4.2 | 75.0 | 80.6 | 55.6 | 83.3 | 94.4 | 93.3 | 41.7 |
 | `bm25-recency` | 22.2 | 69.4 | 0.0 | 66.7 | 38.9 | 27.8 | 80.6 | 94.4 | 95.0 | 41.7 |
 | `dense-ops` | 88.9 | 61.1 | 29.2 | 87.5 | 86.1 | 94.4 | 97.2 | 94.4 | 93.3 | 72.2 |
-| `whale-memory` | 66.7 | 38.9 | 8.3 | 79.2 | 80.6 | 55.6 | 83.3 | 94.4 | 96.7 | 47.2 |
+| `whale-memory` 0.46.0 | 66.7 | 38.9 | 8.3 | 79.2 | 80.6 | 55.6 | 83.3 | 94.4 | 96.7 | 47.2 |
 | the whole record | 94.4 | 100.0 | 75.0 | 95.8 | 97.2 | 100.0 | 33.3 | 100.0 | 96.7 | 66.7 |
 
 <!-- /fill -->
@@ -185,7 +185,7 @@ export function create({ life, lang }) {
 
 All three may be async. The question comes right after the last note written before it was asked; later notes are never shown, and neither is the kind of question. Your system starts in an empty temporary directory, so use absolute paths for files of your own. If it is not in JavaScript, write what it returns to `runs/<system>/<life>.jsonl`, one `{"id":"zh01-q01","ids":["zh01-0042"]}` per line, and score that.
 
-One command runs the whole first layer again, see [`docs/systems.md`](docs/systems.md). The `whale-memory` rows need a copy of that library, and the two rows that go by the meaning a 16 MB file of vectors; without them, those rows are left out.
+One command runs the whole first layer again, see [`docs/systems.md`](docs/systems.md). The `whale-memory` rows need that library from npm, and the two rows that go by the meaning a 16 MB file of vectors; without them, those rows are left out.
 
 The second layer needs two API keys: DeepSeek answers, DashScope (Alibaba Cloud) grades. Count how much there is to ask before paying for it. `--plan` only counts the answers; each of them is then graded twice, and that takes most of the output tokens:
 
@@ -214,7 +214,7 @@ Taken from others: evidence in groups where any one note of a group will do, and
 ## Limits
 
 - **No human has gone through every question.** The writer, the editor and the readers are the same model family. They share tastes and may share blind spots.
-- **The people who made this also make a memory library**, [whale-memory](https://github.com/firefly1office/whale-memory), and it is in the table. That is why the rules of the first layer were fixed before anything was run, why it uses no model, and why the sealed half was hashed before it was used. But this time the rules, the hashes and the results are published together, so nobody outside can check that order.
+- **The people who made this also make a memory library**, [whale-memory](https://github.com/firefly1office/whale-memory), and it is in the table. That is why the rules of the first layer were fixed before anything was run, why it uses no model, and why the sealed half was hashed before it was used. But the rules, the hashes and the first results were published together, so nobody outside can check that order. From its second run on, the rules for the sealed half are published before it is run.
 - **The only real searches in the table are BM25, one embedding model and our own library.** No other embedding model, no reranker and no other memory library has been run yet. If you run one, please tell us.
 - There are only six lives per language. The intervals are computed over people and they are wide; a few points of difference mean nothing. With several comparisons side by side, one interval that barely misses zero is not strong evidence either.
 - The notes are labelled. A system in real use has to work out for itself what was imagined and what was hearsay.

@@ -11,14 +11,14 @@ node bench/all.mjs --data dev --keys keys --out out
 This runs every system twice (the second time with `--no-ops`), scores with both programs, compares them value by value and writes `scores.json`, `table.md` and `table.zh-CN.md`. `--judged results/layer2/judged` adds the second layer. It stops at the first error. All of it took about five minutes on our computer.
 
 - The second scorer needs Python 3.10 or later, standard library only. Whether it is there is checked first, before any system is run. Set `PYTHON` if the command is not `python`, for instance `PYTHON=python3`.
-- The `whale-memory` rows need the library:
+- The `whale-memory` rows need that library, each version in a folder of its own:
 
   ```bash
-  git clone https://github.com/firefly1office/whale-memory bench/lib-whale-memory
-  git -C bench/lib-whale-memory checkout core-v0.46.0
+  npm install --prefix bench/lib-whale-memory-0.46.0 whale-memory-core@0.46.0
+  npm install --prefix bench/lib-whale-memory-0.47.0 whale-memory-core@0.47.0
   ```
 
-  To use a checkout somewhere else, set `WHALE_MEMORY` to its **absolute** path. With `WHALE_MEMORY_NEXT` a second version goes into the same table as `whale-memory-next`. Without the library those rows are left out.
+  A version that is not there is left out. To put any other copy into the same table, set `WHALE_MEMORY` to its **absolute** path, that of the installed package or of a checkout; its row is called `whale-memory`.
 - The `dense-ops` and `hybrid-ops` rows need the vectors, one 16 MB file attached to the [release](https://github.com/firefly1office/lookingback-bench/releases/tag/v0.1.0):
 
   ```bash
@@ -36,7 +36,7 @@ python bench-py/score.py --data dev --keys keys --runs runs --out scores-py.json
 node bench/agree.mjs scores.json scores-py.json
 ```
 
-- `run.mjs` also takes `--life zh01,en01` for some of the lives only (scoring needs all the lives in `--data`), and `--no-ops`. It sets no time limit; when it has to wait, it says every 30 seconds which question it is waiting for.
+- `run.mjs` also takes `--life zh01,en01` for some of the lives only (scoring needs all the lives in `--data`), `--no-ops`, and `--as <name>`, what to call the system in the results if not by the name of its file. It sets no time limit; when it has to wait, it says every 30 seconds which question it is waiting for.
 - Both scorers also take `--runs-no-ops <dir>`, `--judged <dir>` and `--compare a,b`, the last one as often as you like.
 - `score.mjs` prints the tables with `--md`, in Chinese with `--md --lang zh`.
 
@@ -53,12 +53,12 @@ node bench/agree.mjs scores.json scores-py.json
 | `bm25-recency` | `bm25-ops` with older notes discounted: half the score for every 365 days |
 | `dense-ops` | Goes by the meaning: one vector per note, the eight closest to the question. Obeys the three actions, for the `later` notes too |
 | `hybrid-ops` | The rankings of `dense-ops` and `bm25-ops` combined |
-| `whale-memory` | Our own library, through the entry point its documentation recommends for looking something up in the past |
-| `whale-memory-recall`, `whale-memory-hybrid` | The same library through its other entry point, meant for things that come to mind in conversation, with its two rankings. For comparison |
+| `whale-memory-0.46.0`, `whale-memory-0.47.0` | Two versions of our own library, through the entry point its documentation recommends for looking something up in the past |
+| `whale-memory-0.46.0-recall`, `whale-memory-0.46.0-hybrid` | The first of the two through its other entry point, meant for things that come to mind in conversation, with its two rankings. For comparison |
 
 BM25 uses k1 = 1.2 and b = 0.75, set beforehand and never tuned here. Chinese is cut into single characters plus adjacent pairs, not across punctuation; English into lower-case words without their endings (steps 1 and 5 of Porter's stemmer). `who` is indexed along with the text. There is no stop-word list. Notes that are left out do not count in the word statistics either. Equal scores: the earlier note first; a score of zero is not returned.
 
-`whale-memory` against `bm25-ops` was picked as the comparison before anything was run. `bm25-kinds` came later, to tell how much of any difference comes from reading the labels rather than from searching.
+`whale-memory-0.46.0` against `bm25-ops` was picked as the comparison before anything was run. `bm25-kinds` came later, to tell how much of any difference comes from reading the labels rather than from searching.
 
 **Every note carries its label, and every system gets it.** `kind` says whether a note was lived, told, read or imagined. `whale-memory` uses it: what was only imagined stays out of the search. `bm25`, `bm25-ops`, `dense-ops` and `hybrid-ops` do not.
 
@@ -84,15 +84,15 @@ DENSE_VECTORS="$PWD/vectors.jsonl" node bench/all.mjs --data dev --keys keys --o
 - Both rows were added on 2026-12-25, when the others were already known. The model, the 60 and the 50 were written down before these two were scored. Nothing else was tried.
 - **How far does a second run drift?** The vectors were made again on the same machine in three other ways: on one thread (all the questions and half of the notes), without ONNX Runtime's graph optimisation (all of them), and with a forward pass written separately in numpy (381 texts). No number moved by more than 0.000002, and with the new vectors in place not one of the 288 questions got a different first eight from either system. No other machine has been tried.
 
-## Which version of whale-memory
+## The two versions of whale-memory
 
-The `whale-memory` rows come from version 0.46.0, tag `core-v0.46.0`. The public main before it, 0.45.1 (commit `6a444be`), returned exactly the same ids for all three rows, with and without `--no-ops`.
+The four `whale-memory` rows come from two releases, 0.46.0 (tag `core-v0.46.0`) and 0.47.0 (tag `core-v0.47.0`). Installed from npm and run as described at the top, they return exactly what is in `results/runs/` and `results/runs-no-ops/`, file for file; checked on 2026-12-25 on Windows. The public main before 0.46.0, which was 0.45.1 (commit `6a444be`), returned the same ids as 0.46.0 in all three of its rows, with and without `--no-ops`. Only 0.46.0 has been put through the second layer.
 
-`whale-memory (next)` is the next version, which **is not released yet**, so its numbers may still change. It adds one thing to 0.46.0: single Chinese characters are searched too, not only pairs, after words like 什么, 时候 and 觉得 have been taken out of the question. **The idea came from looking at these public questions**, so what it gains on them flatters it. What counts is the sealed half. It was used once for this, with the pass mark written down beforehand, on a first draft that did not take those words out yet: see [`sealed/used.md`](../sealed/used.md). The version in the table has not been run there. Until it is released this row cannot be reproduced from the public repository; what it returned is in `results/runs/whale-memory-next/`.
+0.47.0 adds one thing to the search: single Chinese characters are searched too, not only pairs, after words like 什么, 时候 and 觉得 have been taken out of the question. **The idea came from looking at these public questions**, so what it gains on them flatters it. What counts is the sealed half, and the released version has been run on it, with the pass mark published beforehand: *found all* in Chinese is 79.4 there, against 69.8 for 0.46.0. In English both versions return the same ids, on either half. A first draft of the change, which did not take those words out yet, had been run on the sealed half before, so this was its second use: see [`sealed/used.md`](../sealed/used.md).
 
 ## How whale-memory is connected
 
-Only through the public entry points of the package (`packages/core/index.js`), without changing the library, without a model and offline. Each life gets a fresh memory directory that is deleted afterwards. The code is [`bench/systems/whale-memory.mjs`](../bench/systems/whale-memory.mjs).
+Only through the public entry points of the package (its `index.js`), without changing the library, without a model and offline. Each life gets a fresh memory directory that is deleted afterwards. The code is [`bench/systems/whale-memory.mjs`](../bench/systems/whale-memory.mjs).
 
 | Note | In the library |
 |---|---|

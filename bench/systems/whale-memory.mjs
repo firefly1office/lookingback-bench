@@ -1,13 +1,15 @@
 // The whale-memory library, connected through the public entry points its documentation recommends, with nothing in it changed.
 // What maps to what, and where the two do not fit, is in docs/systems.md
-import { mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-// To test another version, set WHALE_MEMORY to the absolute path of that checkout
-const lib = process.env.WHALE_MEMORY ?? join(import.meta.dirname, '../lib-whale-memory')
-const { selfExperience: memory, searchMemory, eraseExperience, imagined } = await import(pathToFileURL(join(lib, 'packages/core/index.js')))
+// WHALE_MEMORY is the absolute path of the copy to use: the package npm installed, or a checkout of the repository
+const copy = process.env.WHALE_MEMORY
+if (!copy) throw Error('set WHALE_MEMORY to a copy of the library, see docs/systems.md')
+const checkout = join(copy, 'packages/core')
+const { selfExperience: memory, searchMemory, eraseExperience, imagined } = await import(pathToFileURL(join(existsSync(checkout) ? checkout : copy, 'index.js')))
 
 // The library only knows the system clock and cannot be told "this happened back then". Like its own tests, set the clock to the time in the story for the length of the call
 const RealDate = Date

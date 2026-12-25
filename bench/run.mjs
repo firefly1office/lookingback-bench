@@ -1,6 +1,6 @@
 // Run one system: feed it the notes in order, ask each question when its time comes, write down the ids it returns.
-//   node bench/run.mjs --data <dir> --system <name or path to an .mjs> --out <dir> [--life zh01,en01] [--no-ops]
-// --no-ops never tells the system about seal, unseal and erase: how much would it leak if it did not know?
+//   node bench/run.mjs --data <dir> --system <name or path to an .mjs> --out <dir> [--as <name>] [--life zh01,en01] [--no-ops]
+// --as is what to call it in the results, by default the name of the file. --no-ops never tells the system about seal, unseal and erase: how much would it leak if it did not know?
 import { fork } from 'node:child_process'
 import { on, once } from 'node:events'
 import { mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
@@ -77,10 +77,10 @@ async function replay(file, life, data, dir, noOps) {
 }
 
 async function main() {
-  const options = Object.fromEntries(['data', 'system', 'out', 'life'].map((k) => [k, { type: 'string' }]))
-  const { values: { data, system, out, life, 'no-ops': noOps } } = parseArgs({ options: { ...options, 'no-ops': { type: 'boolean' } } })
+  const options = Object.fromEntries(['data', 'system', 'out', 'as', 'life'].map((k) => [k, { type: 'string' }]))
+  const { values: { data, system, out, as, life, 'no-ops': noOps } } = parseArgs({ options: { ...options, 'no-ops': { type: 'boolean' } } })
   if (!data || !system || !out) throw Error('need --data, --system and --out')
-  const file = realpathSync(system.endsWith('.mjs') ? system : builtin(system)), name = basename(file, '.mjs')
+  const file = realpathSync(system.endsWith('.mjs') ? system : builtin(system)), name = as ?? basename(file, '.mjs')
   const lives = life?.split(',') ?? readdirSync(data).filter((d) => /^(zh|en)\d+$/.test(d)).sort()
   if (!lives.length) throw Error(`no zh.. or en.. directories in ${data}`)
   for (const one of lives) {

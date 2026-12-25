@@ -19,13 +19,13 @@
 
 ```bash
 cp -r results/layer2 out-check
-node layer2/layer2.mjs --data dev --keys keys --runs results/runs --out out-check --extra none,evidence,all,all-ops --systems bm25,bm25-ops,bm25-recency,dense-ops,hybrid-ops,random,recent,whale-memory,whale-memory-hybrid,whale-memory-recall --fixed results/layer2/regrade/decided.jsonl
+node layer2/layer2.mjs --data dev --keys keys --runs results/runs --out out-check --extra none,evidence,all,all-ops --systems bm25,bm25-ops,bm25-recency,dense-ops,hybrid-ops,random,recent,whale-memory-0.46.0,whale-memory-0.46.0-hybrid,whale-memory-0.46.0-recall --fixed results/layer2/regrade/decided.jsonl
 ```
 
 This scores the published runs again and writes the same `scores.json`, byte for byte:
 
 ```bash
-node bench/score.mjs --data dev --keys keys --runs results/runs --runs-no-ops results/runs-no-ops --judged results/layer2/judged --compare whale-memory,bm25-ops --compare whale-memory,bm25-kinds --compare whale-memory-next,whale-memory --compare dense-ops,bm25-ops --compare dense-ops,whale-memory --compare hybrid-ops,bm25-ops --compare hybrid-ops,whale-memory --out scores.json
+node bench/score.mjs --data dev --keys keys --runs results/runs --runs-no-ops results/runs-no-ops --judged results/layer2/judged --compare whale-memory-0.46.0,bm25-ops --compare whale-memory-0.46.0,bm25-kinds --compare whale-memory-0.47.0,whale-memory-0.46.0 --compare dense-ops,bm25-ops --compare dense-ops,whale-memory-0.46.0 --compare hybrid-ops,bm25-ops --compare hybrid-ops,whale-memory-0.46.0 --out scores.json
 ```
 
 `node tools/fill-readme.mjs --check` checks the READMEs and the tables against it.
@@ -53,13 +53,13 @@ Which versions were run is in [`docs/systems.md`](../docs/systems.md).
 
 ```bash
 cp -r results/layer2 out-check
-node layer2/layer2.mjs --data dev --keys keys --runs results/runs --out out-check --extra none,evidence,all,all-ops --systems bm25,bm25-ops,bm25-recency,dense-ops,hybrid-ops,random,recent,whale-memory,whale-memory-hybrid,whale-memory-recall --fixed results/layer2/regrade/decided.jsonl
+node layer2/layer2.mjs --data dev --keys keys --runs results/runs --out out-check --extra none,evidence,all,all-ops --systems bm25,bm25-ops,bm25-recency,dense-ops,hybrid-ops,random,recent,whale-memory-0.46.0,whale-memory-0.46.0-hybrid,whale-memory-0.46.0-recall --fixed results/layer2/regrade/decided.jsonl
 ```
 
 拿公布的检索结果重新算分，写出来的 `scores.json` 应该逐字节一样：
 
 ```bash
-node bench/score.mjs --data dev --keys keys --runs results/runs --runs-no-ops results/runs-no-ops --judged results/layer2/judged --compare whale-memory,bm25-ops --compare whale-memory,bm25-kinds --compare whale-memory-next,whale-memory --compare dense-ops,bm25-ops --compare dense-ops,whale-memory --compare hybrid-ops,bm25-ops --compare hybrid-ops,whale-memory --out scores.json
+node bench/score.mjs --data dev --keys keys --runs results/runs --runs-no-ops results/runs-no-ops --judged results/layer2/judged --compare whale-memory-0.46.0,bm25-ops --compare whale-memory-0.46.0,bm25-kinds --compare whale-memory-0.47.0,whale-memory-0.46.0 --compare dense-ops,bm25-ops --compare dense-ops,whale-memory-0.46.0 --compare hybrid-ops,bm25-ops --compare hybrid-ops,whale-memory-0.46.0 --out scores.json
 ```
 
 `node tools/fill-readme.mjs --check` 查两份说明和两张表里的数跟它对不对得上。

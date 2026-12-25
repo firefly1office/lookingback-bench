@@ -111,7 +111,7 @@ const LIST = [
   ['bm25-ops leaves out what was imagined', BM, "!(kinds && d.kind === 'imagined')", "!(d.kind === 'imagined')", T, 'all the same|any mix'],
   ['every life draws the same', 'systems/random.mjs', 'seed ^ c.charCodeAt(0)', 'seed', T, 'random and recent'],
   ['the latest comes last', 'systems/recent.mjs', '.reverse()', '', T, 'random and recent'],
-  ['whale-memory-next is the ordinary copy', 'systems/whale-memory-next.mjs', 'process.env.WHALE_MEMORY = process.env.WHALE_MEMORY_NEXT', '', T, 'whale-memory-next'],
+  ['--as is ignored', R, 'as ?? basename', 'basename', T, 'the copy WHALE_MEMORY names'],
 
   ['dense: the least similar first', D, 'b.score - a.score', 'a.score - b.score', TD, 'most similar|made-up life'],
   ['dense: nine come back', D, 'top = 8', 'top = 9', TD, 'most similar'],
@@ -133,6 +133,9 @@ const LIST = [
   ['hybrid: equal ones the later first', DH, 'b.score - a.score)', 'b.score - a.score || ids.indexOf(b.id) - ids.indexOf(a.id))', TD, 'by hand'],
   ['the first later note is there from the start', R, 'events[i].at <= askedAt; i++', 'i < 60 || events[i].at <= askedAt; i++', TD, 'every later note'],
 
+  ['only a checkout will do', W, 'existsSync(checkout) ? checkout : copy', 'checkout', T, 'the copy WHALE_MEMORY names'],
+  ['only a package will do', W, 'existsSync(checkout) ? checkout : copy', 'copy', T, 'the copy WHALE_MEMORY names'],
+  ['no copy named: unclear message', W, 'if (!copy) throw', 'if (false) throw', T, 'the copy WHALE_MEMORY names'],
   ['by time, not by relevance', W, 'a.rank - b.rank', '0', T, 'whale-memory: '],
   ['wrong later note', W, 'laterIndex + 1', '0', T, 'whale-memory: |any mix'],
   ['who told it is not passed on', W, 'scene: who, ', '', T, 'whale-memory: '],
@@ -149,14 +152,14 @@ const LIST = [
 ]
 
 const here = import.meta.dirname.replaceAll('\\', '/'), only = process.argv[2] ?? '', copy = fs.mkdtempSync(`${here}/tmp-mutate-`)
-const lib = process.env.WHALE_MEMORY ?? `${here}/lib-whale-memory`, whale = fs.existsSync(`${lib}/packages/core/index.js`)
+const whale = [process.env.WHALE_MEMORY, ...['0.47.0', '0.46.0'].map((v) => `${here}/lib-whale-memory-${v}/node_modules/whale-memory-core`)].find((copy) => copy && fs.existsSync(copy))
 let alive = 0
 try {
   const list = LIST.filter(([name, file]) => name.includes(only) && (whale || ![W, H].includes(file))), tests = [...new Set(list.map((m) => m[4]))]
   if (!whale) console.log('whale-memory is not here, so its rows are skipped')
   const files = ['agree.mjs', 'all.mjs', 'host.mjs', 'run.mjs', 'score.mjs', 'test-dense.mjs', 'test-score.mjs', 'test.mjs', ...fs.readdirSync(`${here}/systems`).map((f) => `systems/${f}`)]
   const reset = () => { for (const f of files) { fs.mkdirSync(`${copy}/${f}/..`, { recursive: true }); fs.writeFileSync(`${copy}/${f}`, fs.readFileSync(`${here}/${f}`, 'utf8').replaceAll("'../tools/", `'file:///${here}/../tools/`).replaceAll("'../../tools/", `'file:///${here}/../tools/`)) } }
-  const env = { ...process.env, BENCH_TOOLS: `${here}/../tools`, WHALE_MEMORY: lib }
+  const env = { ...process.env, BENCH_TOOLS: `${here}/../tools`, WHALE_MEMORY: whale }
   const run = (t, some) => spawnSync(process.execPath, ['--test', '--test-reporter=tap', ...(some ? ['--test-name-pattern=' + some] : []), `${copy}/${t}`], { encoding: 'utf8', env })
   const names = (r, how) => [...r.stdout.matchAll(RegExp(`^${how} \\d+ - (.*)$`, 'gm'))].map((m) => m[1]).filter((n) => !/ # SKIP/.test(n))
   const never = new Set()

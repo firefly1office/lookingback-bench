@@ -17367,7 +17367,7 @@
     }
    }
   },
-  "whale-memory": {
+  "whale-memory-0.46.0": {
    "k8": {
     "all": {
      "all": {
@@ -19184,7 +19184,7 @@
     }
    }
   },
-  "whale-memory-hybrid": {
+  "whale-memory-0.46.0-hybrid": {
    "k8": {
     "all": {
      "all": {
@@ -21001,1341 +21001,7 @@
     }
    }
   },
-  "whale-memory-next": {
-   "k8": {
-    "all": {
-     "all": {
-      "find": {
-       "mean": 0.607843,
-       "lo": 0.52923,
-       "hi": 0.686457,
-       "people": 12,
-       "questions": 204
-      },
-      "misled": {
-       "mean": 0.133578,
-       "lo": 0.080542,
-       "hi": 0.186615,
-       "people": 12,
-       "questions": 202
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 12,
-       "questions": 41
-      }
-     },
-     "then": {
-      "find": {
-       "mean": 0.805556,
-       "lo": 0.663962,
-       "hi": 0.947149,
-       "people": 12,
-       "questions": 36
-      },
-      "misled": {
-       "mean": 0.083333,
-       "lo": -0.048311,
-       "hi": 0.214978,
-       "people": 12,
-       "questions": 36
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 4,
-       "questions": 4
-      }
-     },
-     "now": {
-      "find": {
-       "mean": 0.472222,
-       "lo": 0.242721,
-       "hi": 0.701723,
-       "people": 12,
-       "questions": 36
-      },
-      "misled": {
-       "mean": 0.333333,
-       "lo": 0.176916,
-       "hi": 0.489751,
-       "people": 12,
-       "questions": 36
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 1
-      }
-     },
-     "path": {
-      "find": {
-       "mean": 0.083333,
-       "lo": -0.040325,
-       "hi": 0.206992,
-       "people": 12,
-       "questions": 24
-      },
-      "misled": {
-       "mean": 0.083333,
-       "lo": -0.040325,
-       "hi": 0.206992,
-       "people": 12,
-       "questions": 24
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 5,
-       "questions": 5
-      }
-     },
-     "real": {
-      "find": {
-       "mean": 0.625,
-       "lo": 0.427533,
-       "hi": 0.822467,
-       "people": 12,
-       "questions": 24
-      },
-      "misled": {
-       "mean": 0.166667,
-       "lo": 0.010249,
-       "hi": 0.323084,
-       "people": 12,
-       "questions": 24
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 2
-      }
-     },
-     "whose": {
-      "find": {
-       "mean": 0.805556,
-       "lo": 0.637614,
-       "hi": 0.973497,
-       "people": 12,
-       "questions": 36
-      },
-      "misled": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 12,
-       "questions": 36
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "which": {
-      "find": {
-       "mean": 0.666667,
-       "lo": 0.486052,
-       "hi": 0.847282,
-       "people": 12,
-       "questions": 36
-      },
-      "misled": {
-       "mean": 0.138889,
-       "lo": -0.002705,
-       "hi": 0.280483,
-       "people": 12,
-       "questions": 36
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 3
-      }
-     },
-     "sealed": {
-      "find": {
-       "mean": 0.666667,
-       "lo": 0.353832,
-       "hi": 0.979501,
-       "people": 12,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.1,
-       "lo": -0.126216,
-       "hi": 0.326216,
-       "people": 10,
-       "questions": 10
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 12,
-       "questions": 24
-      }
-     },
-     "absent": {
-      "find": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "misled": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     }
-    },
-    "zh": {
-     "all": {
-      "find": {
-       "mean": 0.696078,
-       "lo": 0.635385,
-       "hi": 0.756772,
-       "people": 6,
-       "questions": 102
-      },
-      "misled": {
-       "mean": 0.099265,
-       "lo": 0.024015,
-       "hi": 0.174515,
-       "people": 6,
-       "questions": 101
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 21
-      }
-     },
-     "then": {
-      "find": {
-       "mean": 0.888889,
-       "lo": 0.708247,
-       "hi": 1.069531,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     },
-     "now": {
-      "find": {
-       "mean": 0.611111,
-       "lo": 0.202165,
-       "hi": 1.020057,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.277778,
-       "lo": 0.014449,
-       "hi": 0.541107,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 1
-      }
-     },
-     "path": {
-      "find": {
-       "mean": 0.083333,
-       "lo": -0.130882,
-       "hi": 0.297548,
-       "people": 6,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.083333,
-       "lo": -0.130882,
-       "hi": 0.297548,
-       "people": 6,
-       "questions": 12
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 3,
-       "questions": 3
-      }
-     },
-     "real": {
-      "find": {
-       "mean": 0.833333,
-       "lo": 0.56237,
-       "hi": 1.104296,
-       "people": 6,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.083333,
-       "lo": -0.130882,
-       "hi": 0.297548,
-       "people": 6,
-       "questions": 12
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "whose": {
-      "find": {
-       "mean": 0.944444,
-       "lo": 0.801634,
-       "hi": 1.087255,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "which": {
-      "find": {
-       "mean": 0.666667,
-       "lo": 0.353785,
-       "hi": 0.979548,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.111111,
-       "lo": -0.174509,
-       "hi": 0.396731,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 1
-      }
-     },
-     "sealed": {
-      "find": {
-       "mean": 0.666667,
-       "lo": 0.12474,
-       "hi": 1.208593,
-       "people": 6,
-       "questions": 6
-      },
-      "misled": {
-       "mean": 0.2,
-       "lo": -0.355289,
-       "hi": 0.755289,
-       "people": 5,
-       "questions": 5
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 12
-      }
-     },
-     "absent": {
-      "find": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "misled": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     }
-    },
-    "en": {
-     "all": {
-      "find": {
-       "mean": 0.519608,
-       "lo": 0.40634,
-       "hi": 0.632876,
-       "people": 6,
-       "questions": 102
-      },
-      "misled": {
-       "mean": 0.167892,
-       "lo": 0.077849,
-       "hi": 0.257936,
-       "people": 6,
-       "questions": 101
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 20
-      }
-     },
-     "then": {
-      "find": {
-       "mean": 0.722222,
-       "lo": 0.458893,
-       "hi": 0.985551,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.166667,
-       "lo": -0.126007,
-       "hi": 0.45934,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     },
-     "now": {
-      "find": {
-       "mean": 0.333333,
-       "lo": 0.020452,
-       "hi": 0.646215,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.388889,
-       "lo": 0.12556,
-       "hi": 0.652218,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "path": {
-      "find": {
-       "mean": 0.083333,
-       "lo": -0.130882,
-       "hi": 0.297548,
-       "people": 6,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.083333,
-       "lo": -0.130882,
-       "hi": 0.297548,
-       "people": 6,
-       "questions": 12
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     },
-     "real": {
-      "find": {
-       "mean": 0.416667,
-       "lo": 0.202452,
-       "hi": 0.630882,
-       "people": 6,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.25,
-       "lo": -0.0374,
-       "hi": 0.5374,
-       "people": 6,
-       "questions": 12
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 2
-      }
-     },
-     "whose": {
-      "find": {
-       "mean": 0.666667,
-       "lo": 0.353785,
-       "hi": 0.979548,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "which": {
-      "find": {
-       "mean": 0.666667,
-       "lo": 0.353785,
-       "hi": 0.979548,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.166667,
-       "lo": -0.024933,
-       "hi": 0.358267,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 2
-      }
-     },
-     "sealed": {
-      "find": {
-       "mean": 0.666667,
-       "lo": 0.12474,
-       "hi": 1.208593,
-       "people": 6,
-       "questions": 6
-      },
-      "misled": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 5,
-       "questions": 5
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 12
-      }
-     },
-     "absent": {
-      "find": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "misled": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     }
-    }
-   },
-   "k4": {
-    "all": {
-     "all": {
-      "find": {
-       "mean": 0.480392,
-       "lo": 0.377316,
-       "hi": 0.583468,
-       "people": 12,
-       "questions": 204
-      },
-      "misled": {
-       "mean": 0.1731,
-       "lo": 0.1086,
-       "hi": 0.237601,
-       "people": 12,
-       "questions": 202
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 12,
-       "questions": 41
-      }
-     },
-     "then": {
-      "find": {
-       "mean": 0.666667,
-       "lo": 0.486052,
-       "hi": 0.847282,
-       "people": 12,
-       "questions": 36
-      },
-      "misled": {
-       "mean": 0.083333,
-       "lo": -0.048311,
-       "hi": 0.214978,
-       "people": 12,
-       "questions": 36
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 4,
-       "questions": 4
-      }
-     },
-     "now": {
-      "find": {
-       "mean": 0.361111,
-       "lo": 0.170429,
-       "hi": 0.551793,
-       "people": 12,
-       "questions": 36
-      },
-      "misled": {
-       "mean": 0.333333,
-       "lo": 0.176916,
-       "hi": 0.489751,
-       "people": 12,
-       "questions": 36
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 1
-      }
-     },
-     "path": {
-      "find": {
-       "mean": 0.041667,
-       "lo": -0.050041,
-       "hi": 0.133374,
-       "people": 12,
-       "questions": 24
-      },
-      "misled": {
-       "mean": 0.083333,
-       "lo": -0.040325,
-       "hi": 0.206992,
-       "people": 12,
-       "questions": 24
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 5,
-       "questions": 5
-      }
-     },
-     "real": {
-      "find": {
-       "mean": 0.5,
-       "lo": 0.308429,
-       "hi": 0.691571,
-       "people": 12,
-       "questions": 24
-      },
-      "misled": {
-       "mean": 0.25,
-       "lo": 0.084095,
-       "hi": 0.415905,
-       "people": 12,
-       "questions": 24
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 2
-      }
-     },
-     "whose": {
-      "find": {
-       "mean": 0.694444,
-       "lo": 0.503762,
-       "hi": 0.885127,
-       "people": 12,
-       "questions": 36
-      },
-      "misled": {
-       "mean": 0.055556,
-       "lo": -0.026884,
-       "hi": 0.137995,
-       "people": 12,
-       "questions": 36
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "which": {
-      "find": {
-       "mean": 0.444444,
-       "lo": 0.256454,
-       "hi": 0.632435,
-       "people": 12,
-       "questions": 36
-      },
-      "misled": {
-       "mean": 0.25,
-       "lo": 0.090357,
-       "hi": 0.409643,
-       "people": 12,
-       "questions": 36
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 3
-      }
-     },
-     "sealed": {
-      "find": {
-       "mean": 0.583333,
-       "lo": 0.256163,
-       "hi": 0.910503,
-       "people": 12,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.1,
-       "lo": -0.126216,
-       "hi": 0.326216,
-       "people": 10,
-       "questions": 10
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 12,
-       "questions": 24
-      }
-     },
-     "absent": {
-      "find": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "misled": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     }
-    },
-    "zh": {
-     "all": {
-      "find": {
-       "mean": 0.578431,
-       "lo": 0.479532,
-       "hi": 0.67733,
-       "people": 6,
-       "questions": 102
-      },
-      "misled": {
-       "mean": 0.178309,
-       "lo": 0.061086,
-       "hi": 0.295531,
-       "people": 6,
-       "questions": 101
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 21
-      }
-     },
-     "then": {
-      "find": {
-       "mean": 0.777778,
-       "lo": 0.492158,
-       "hi": 1.063398,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.055556,
-       "lo": -0.087255,
-       "hi": 0.198366,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     },
-     "now": {
-      "find": {
-       "mean": 0.5,
-       "lo": 0.207326,
-       "hi": 0.792674,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.333333,
-       "lo": 0.112093,
-       "hi": 0.554574,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 1
-      }
-     },
-     "path": {
-      "find": {
-       "mean": 0.083333,
-       "lo": -0.130882,
-       "hi": 0.297548,
-       "people": 6,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.083333,
-       "lo": -0.130882,
-       "hi": 0.297548,
-       "people": 6,
-       "questions": 12
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 3,
-       "questions": 3
-      }
-     },
-     "real": {
-      "find": {
-       "mean": 0.583333,
-       "lo": 0.18834,
-       "hi": 0.978327,
-       "people": 6,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.25,
-       "lo": -0.0374,
-       "hi": 0.5374,
-       "people": 6,
-       "questions": 12
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "whose": {
-      "find": {
-       "mean": 0.888889,
-       "lo": 0.708247,
-       "hi": 1.069531,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.055556,
-       "lo": -0.087255,
-       "hi": 0.198366,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "which": {
-      "find": {
-       "mean": 0.444444,
-       "lo": 0.158824,
-       "hi": 0.730065,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.277778,
-       "lo": -0.066154,
-       "hi": 0.62171,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 1
-      }
-     },
-     "sealed": {
-      "find": {
-       "mean": 0.666667,
-       "lo": 0.12474,
-       "hi": 1.208593,
-       "people": 6,
-       "questions": 6
-      },
-      "misled": {
-       "mean": 0.2,
-       "lo": -0.355289,
-       "hi": 0.755289,
-       "people": 5,
-       "questions": 5
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 12
-      }
-     },
-     "absent": {
-      "find": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "misled": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     }
-    },
-    "en": {
-     "all": {
-      "find": {
-       "mean": 0.382353,
-       "lo": 0.213294,
-       "hi": 0.551412,
-       "people": 6,
-       "questions": 102
-      },
-      "misled": {
-       "mean": 0.167892,
-       "lo": 0.062268,
-       "hi": 0.273516,
-       "people": 6,
-       "questions": 101
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 20
-      }
-     },
-     "then": {
-      "find": {
-       "mean": 0.555556,
-       "lo": 0.269935,
-       "hi": 0.841176,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.111111,
-       "lo": -0.174509,
-       "hi": 0.396731,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     },
-     "now": {
-      "find": {
-       "mean": 0.222222,
-       "lo": -0.063398,
-       "hi": 0.507842,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.333333,
-       "lo": 0.020452,
-       "hi": 0.646215,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "path": {
-      "find": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.083333,
-       "lo": -0.130882,
-       "hi": 0.297548,
-       "people": 6,
-       "questions": 12
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 2,
-       "questions": 2
-      }
-     },
-     "real": {
-      "find": {
-       "mean": 0.416667,
-       "lo": 0.202452,
-       "hi": 0.630882,
-       "people": 6,
-       "questions": 12
-      },
-      "misled": {
-       "mean": 0.25,
-       "lo": -0.0374,
-       "hi": 0.5374,
-       "people": 6,
-       "questions": 12
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 2
-      }
-     },
-     "whose": {
-      "find": {
-       "mean": 0.5,
-       "lo": 0.207326,
-       "hi": 0.792674,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.055556,
-       "lo": -0.087255,
-       "hi": 0.198366,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     },
-     "which": {
-      "find": {
-       "mean": 0.444444,
-       "lo": 0.08316,
-       "hi": 0.805729,
-       "people": 6,
-       "questions": 18
-      },
-      "misled": {
-       "mean": 0.222222,
-       "lo": 0.04158,
-       "hi": 0.402864,
-       "people": 6,
-       "questions": 18
-      },
-      "leak": {
-       "mean": 0,
-       "lo": null,
-       "hi": null,
-       "people": 1,
-       "questions": 2
-      }
-     },
-     "sealed": {
-      "find": {
-       "mean": 0.5,
-       "lo": -0.0748,
-       "hi": 1.0748,
-       "people": 6,
-       "questions": 6
-      },
-      "misled": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 5,
-       "questions": 5
-      },
-      "leak": {
-       "mean": 0,
-       "lo": 0,
-       "hi": 0,
-       "people": 6,
-       "questions": 12
-      }
-     },
-     "absent": {
-      "find": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "misled": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      },
-      "leak": {
-       "mean": null,
-       "lo": null,
-       "hi": null,
-       "people": 0,
-       "questions": 0
-      }
-     }
-    }
-   },
-   "judged": null,
-   "leakNoOps": {
-    "all": {
-     "mean": 0.373611,
-     "lo": 0.148228,
-     "hi": 0.598994,
-     "people": 12,
-     "questions": 41
-    },
-    "zh": {
-     "mean": 0.283333,
-     "lo": 0.000223,
-     "hi": 0.566443,
-     "people": 6,
-     "questions": 21
-    },
-    "en": {
-     "mean": 0.463889,
-     "lo": 0.013131,
-     "hi": 0.914647,
-     "people": 6,
-     "questions": 20
-    }
-   },
-   "pairs": {
-    "k8": {
-     "all": {
-      "mean": 0.25,
-      "lo": -0.037357,
-      "hi": 0.537357,
-      "people": 12,
-      "questions": 12
-     },
-     "zh": {
-      "mean": 0.333333,
-      "lo": -0.208593,
-      "hi": 0.87526,
-      "people": 6,
-      "questions": 6
-     },
-     "en": {
-      "mean": 0.166667,
-      "lo": -0.261764,
-      "hi": 0.595097,
-      "people": 6,
-      "questions": 6
-     }
-    },
-    "k4": {
-     "all": {
-      "mean": 0.25,
-      "lo": -0.037357,
-      "hi": 0.537357,
-      "people": 12,
-      "questions": 12
-     },
-     "zh": {
-      "mean": 0.333333,
-      "lo": -0.208593,
-      "hi": 0.87526,
-      "people": 6,
-      "questions": 6
-     },
-     "en": {
-      "mean": 0.166667,
-      "lo": -0.261764,
-      "hi": 0.595097,
-      "people": 6,
-      "questions": 6
-     }
-    },
-    "judged": null
-   },
-   "nothing": null
-  },
-  "whale-memory-recall": {
+  "whale-memory-0.46.0-recall": {
    "k8": {
     "all": {
      "all": {
@@ -24151,10 +22817,1344 @@
      "questions": 30
     }
    }
+  },
+  "whale-memory-0.47.0": {
+   "k8": {
+    "all": {
+     "all": {
+      "find": {
+       "mean": 0.607843,
+       "lo": 0.52923,
+       "hi": 0.686457,
+       "people": 12,
+       "questions": 204
+      },
+      "misled": {
+       "mean": 0.133578,
+       "lo": 0.080542,
+       "hi": 0.186615,
+       "people": 12,
+       "questions": 202
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 12,
+       "questions": 41
+      }
+     },
+     "then": {
+      "find": {
+       "mean": 0.805556,
+       "lo": 0.663962,
+       "hi": 0.947149,
+       "people": 12,
+       "questions": 36
+      },
+      "misled": {
+       "mean": 0.083333,
+       "lo": -0.048311,
+       "hi": 0.214978,
+       "people": 12,
+       "questions": 36
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 4,
+       "questions": 4
+      }
+     },
+     "now": {
+      "find": {
+       "mean": 0.472222,
+       "lo": 0.242721,
+       "hi": 0.701723,
+       "people": 12,
+       "questions": 36
+      },
+      "misled": {
+       "mean": 0.333333,
+       "lo": 0.176916,
+       "hi": 0.489751,
+       "people": 12,
+       "questions": 36
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 1
+      }
+     },
+     "path": {
+      "find": {
+       "mean": 0.083333,
+       "lo": -0.040325,
+       "hi": 0.206992,
+       "people": 12,
+       "questions": 24
+      },
+      "misled": {
+       "mean": 0.083333,
+       "lo": -0.040325,
+       "hi": 0.206992,
+       "people": 12,
+       "questions": 24
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 5,
+       "questions": 5
+      }
+     },
+     "real": {
+      "find": {
+       "mean": 0.625,
+       "lo": 0.427533,
+       "hi": 0.822467,
+       "people": 12,
+       "questions": 24
+      },
+      "misled": {
+       "mean": 0.166667,
+       "lo": 0.010249,
+       "hi": 0.323084,
+       "people": 12,
+       "questions": 24
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 2
+      }
+     },
+     "whose": {
+      "find": {
+       "mean": 0.805556,
+       "lo": 0.637614,
+       "hi": 0.973497,
+       "people": 12,
+       "questions": 36
+      },
+      "misled": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 12,
+       "questions": 36
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "which": {
+      "find": {
+       "mean": 0.666667,
+       "lo": 0.486052,
+       "hi": 0.847282,
+       "people": 12,
+       "questions": 36
+      },
+      "misled": {
+       "mean": 0.138889,
+       "lo": -0.002705,
+       "hi": 0.280483,
+       "people": 12,
+       "questions": 36
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 3
+      }
+     },
+     "sealed": {
+      "find": {
+       "mean": 0.666667,
+       "lo": 0.353832,
+       "hi": 0.979501,
+       "people": 12,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.1,
+       "lo": -0.126216,
+       "hi": 0.326216,
+       "people": 10,
+       "questions": 10
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 12,
+       "questions": 24
+      }
+     },
+     "absent": {
+      "find": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "misled": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     }
+    },
+    "zh": {
+     "all": {
+      "find": {
+       "mean": 0.696078,
+       "lo": 0.635385,
+       "hi": 0.756772,
+       "people": 6,
+       "questions": 102
+      },
+      "misled": {
+       "mean": 0.099265,
+       "lo": 0.024015,
+       "hi": 0.174515,
+       "people": 6,
+       "questions": 101
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 21
+      }
+     },
+     "then": {
+      "find": {
+       "mean": 0.888889,
+       "lo": 0.708247,
+       "hi": 1.069531,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     },
+     "now": {
+      "find": {
+       "mean": 0.611111,
+       "lo": 0.202165,
+       "hi": 1.020057,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.277778,
+       "lo": 0.014449,
+       "hi": 0.541107,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 1
+      }
+     },
+     "path": {
+      "find": {
+       "mean": 0.083333,
+       "lo": -0.130882,
+       "hi": 0.297548,
+       "people": 6,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.083333,
+       "lo": -0.130882,
+       "hi": 0.297548,
+       "people": 6,
+       "questions": 12
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 3,
+       "questions": 3
+      }
+     },
+     "real": {
+      "find": {
+       "mean": 0.833333,
+       "lo": 0.56237,
+       "hi": 1.104296,
+       "people": 6,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.083333,
+       "lo": -0.130882,
+       "hi": 0.297548,
+       "people": 6,
+       "questions": 12
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "whose": {
+      "find": {
+       "mean": 0.944444,
+       "lo": 0.801634,
+       "hi": 1.087255,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "which": {
+      "find": {
+       "mean": 0.666667,
+       "lo": 0.353785,
+       "hi": 0.979548,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.111111,
+       "lo": -0.174509,
+       "hi": 0.396731,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 1
+      }
+     },
+     "sealed": {
+      "find": {
+       "mean": 0.666667,
+       "lo": 0.12474,
+       "hi": 1.208593,
+       "people": 6,
+       "questions": 6
+      },
+      "misled": {
+       "mean": 0.2,
+       "lo": -0.355289,
+       "hi": 0.755289,
+       "people": 5,
+       "questions": 5
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 12
+      }
+     },
+     "absent": {
+      "find": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "misled": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     }
+    },
+    "en": {
+     "all": {
+      "find": {
+       "mean": 0.519608,
+       "lo": 0.40634,
+       "hi": 0.632876,
+       "people": 6,
+       "questions": 102
+      },
+      "misled": {
+       "mean": 0.167892,
+       "lo": 0.077849,
+       "hi": 0.257936,
+       "people": 6,
+       "questions": 101
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 20
+      }
+     },
+     "then": {
+      "find": {
+       "mean": 0.722222,
+       "lo": 0.458893,
+       "hi": 0.985551,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.166667,
+       "lo": -0.126007,
+       "hi": 0.45934,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     },
+     "now": {
+      "find": {
+       "mean": 0.333333,
+       "lo": 0.020452,
+       "hi": 0.646215,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.388889,
+       "lo": 0.12556,
+       "hi": 0.652218,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "path": {
+      "find": {
+       "mean": 0.083333,
+       "lo": -0.130882,
+       "hi": 0.297548,
+       "people": 6,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.083333,
+       "lo": -0.130882,
+       "hi": 0.297548,
+       "people": 6,
+       "questions": 12
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     },
+     "real": {
+      "find": {
+       "mean": 0.416667,
+       "lo": 0.202452,
+       "hi": 0.630882,
+       "people": 6,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.25,
+       "lo": -0.0374,
+       "hi": 0.5374,
+       "people": 6,
+       "questions": 12
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 2
+      }
+     },
+     "whose": {
+      "find": {
+       "mean": 0.666667,
+       "lo": 0.353785,
+       "hi": 0.979548,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "which": {
+      "find": {
+       "mean": 0.666667,
+       "lo": 0.353785,
+       "hi": 0.979548,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.166667,
+       "lo": -0.024933,
+       "hi": 0.358267,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 2
+      }
+     },
+     "sealed": {
+      "find": {
+       "mean": 0.666667,
+       "lo": 0.12474,
+       "hi": 1.208593,
+       "people": 6,
+       "questions": 6
+      },
+      "misled": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 5,
+       "questions": 5
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 12
+      }
+     },
+     "absent": {
+      "find": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "misled": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     }
+    }
+   },
+   "k4": {
+    "all": {
+     "all": {
+      "find": {
+       "mean": 0.480392,
+       "lo": 0.377316,
+       "hi": 0.583468,
+       "people": 12,
+       "questions": 204
+      },
+      "misled": {
+       "mean": 0.1731,
+       "lo": 0.1086,
+       "hi": 0.237601,
+       "people": 12,
+       "questions": 202
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 12,
+       "questions": 41
+      }
+     },
+     "then": {
+      "find": {
+       "mean": 0.666667,
+       "lo": 0.486052,
+       "hi": 0.847282,
+       "people": 12,
+       "questions": 36
+      },
+      "misled": {
+       "mean": 0.083333,
+       "lo": -0.048311,
+       "hi": 0.214978,
+       "people": 12,
+       "questions": 36
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 4,
+       "questions": 4
+      }
+     },
+     "now": {
+      "find": {
+       "mean": 0.361111,
+       "lo": 0.170429,
+       "hi": 0.551793,
+       "people": 12,
+       "questions": 36
+      },
+      "misled": {
+       "mean": 0.333333,
+       "lo": 0.176916,
+       "hi": 0.489751,
+       "people": 12,
+       "questions": 36
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 1
+      }
+     },
+     "path": {
+      "find": {
+       "mean": 0.041667,
+       "lo": -0.050041,
+       "hi": 0.133374,
+       "people": 12,
+       "questions": 24
+      },
+      "misled": {
+       "mean": 0.083333,
+       "lo": -0.040325,
+       "hi": 0.206992,
+       "people": 12,
+       "questions": 24
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 5,
+       "questions": 5
+      }
+     },
+     "real": {
+      "find": {
+       "mean": 0.5,
+       "lo": 0.308429,
+       "hi": 0.691571,
+       "people": 12,
+       "questions": 24
+      },
+      "misled": {
+       "mean": 0.25,
+       "lo": 0.084095,
+       "hi": 0.415905,
+       "people": 12,
+       "questions": 24
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 2
+      }
+     },
+     "whose": {
+      "find": {
+       "mean": 0.694444,
+       "lo": 0.503762,
+       "hi": 0.885127,
+       "people": 12,
+       "questions": 36
+      },
+      "misled": {
+       "mean": 0.055556,
+       "lo": -0.026884,
+       "hi": 0.137995,
+       "people": 12,
+       "questions": 36
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "which": {
+      "find": {
+       "mean": 0.444444,
+       "lo": 0.256454,
+       "hi": 0.632435,
+       "people": 12,
+       "questions": 36
+      },
+      "misled": {
+       "mean": 0.25,
+       "lo": 0.090357,
+       "hi": 0.409643,
+       "people": 12,
+       "questions": 36
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 3
+      }
+     },
+     "sealed": {
+      "find": {
+       "mean": 0.583333,
+       "lo": 0.256163,
+       "hi": 0.910503,
+       "people": 12,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.1,
+       "lo": -0.126216,
+       "hi": 0.326216,
+       "people": 10,
+       "questions": 10
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 12,
+       "questions": 24
+      }
+     },
+     "absent": {
+      "find": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "misled": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     }
+    },
+    "zh": {
+     "all": {
+      "find": {
+       "mean": 0.578431,
+       "lo": 0.479532,
+       "hi": 0.67733,
+       "people": 6,
+       "questions": 102
+      },
+      "misled": {
+       "mean": 0.178309,
+       "lo": 0.061086,
+       "hi": 0.295531,
+       "people": 6,
+       "questions": 101
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 21
+      }
+     },
+     "then": {
+      "find": {
+       "mean": 0.777778,
+       "lo": 0.492158,
+       "hi": 1.063398,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.055556,
+       "lo": -0.087255,
+       "hi": 0.198366,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     },
+     "now": {
+      "find": {
+       "mean": 0.5,
+       "lo": 0.207326,
+       "hi": 0.792674,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.333333,
+       "lo": 0.112093,
+       "hi": 0.554574,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 1
+      }
+     },
+     "path": {
+      "find": {
+       "mean": 0.083333,
+       "lo": -0.130882,
+       "hi": 0.297548,
+       "people": 6,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.083333,
+       "lo": -0.130882,
+       "hi": 0.297548,
+       "people": 6,
+       "questions": 12
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 3,
+       "questions": 3
+      }
+     },
+     "real": {
+      "find": {
+       "mean": 0.583333,
+       "lo": 0.18834,
+       "hi": 0.978327,
+       "people": 6,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.25,
+       "lo": -0.0374,
+       "hi": 0.5374,
+       "people": 6,
+       "questions": 12
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "whose": {
+      "find": {
+       "mean": 0.888889,
+       "lo": 0.708247,
+       "hi": 1.069531,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.055556,
+       "lo": -0.087255,
+       "hi": 0.198366,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "which": {
+      "find": {
+       "mean": 0.444444,
+       "lo": 0.158824,
+       "hi": 0.730065,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.277778,
+       "lo": -0.066154,
+       "hi": 0.62171,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 1
+      }
+     },
+     "sealed": {
+      "find": {
+       "mean": 0.666667,
+       "lo": 0.12474,
+       "hi": 1.208593,
+       "people": 6,
+       "questions": 6
+      },
+      "misled": {
+       "mean": 0.2,
+       "lo": -0.355289,
+       "hi": 0.755289,
+       "people": 5,
+       "questions": 5
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 12
+      }
+     },
+     "absent": {
+      "find": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "misled": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     }
+    },
+    "en": {
+     "all": {
+      "find": {
+       "mean": 0.382353,
+       "lo": 0.213294,
+       "hi": 0.551412,
+       "people": 6,
+       "questions": 102
+      },
+      "misled": {
+       "mean": 0.167892,
+       "lo": 0.062268,
+       "hi": 0.273516,
+       "people": 6,
+       "questions": 101
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 20
+      }
+     },
+     "then": {
+      "find": {
+       "mean": 0.555556,
+       "lo": 0.269935,
+       "hi": 0.841176,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.111111,
+       "lo": -0.174509,
+       "hi": 0.396731,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     },
+     "now": {
+      "find": {
+       "mean": 0.222222,
+       "lo": -0.063398,
+       "hi": 0.507842,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.333333,
+       "lo": 0.020452,
+       "hi": 0.646215,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "path": {
+      "find": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.083333,
+       "lo": -0.130882,
+       "hi": 0.297548,
+       "people": 6,
+       "questions": 12
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 2,
+       "questions": 2
+      }
+     },
+     "real": {
+      "find": {
+       "mean": 0.416667,
+       "lo": 0.202452,
+       "hi": 0.630882,
+       "people": 6,
+       "questions": 12
+      },
+      "misled": {
+       "mean": 0.25,
+       "lo": -0.0374,
+       "hi": 0.5374,
+       "people": 6,
+       "questions": 12
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 2
+      }
+     },
+     "whose": {
+      "find": {
+       "mean": 0.5,
+       "lo": 0.207326,
+       "hi": 0.792674,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.055556,
+       "lo": -0.087255,
+       "hi": 0.198366,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     },
+     "which": {
+      "find": {
+       "mean": 0.444444,
+       "lo": 0.08316,
+       "hi": 0.805729,
+       "people": 6,
+       "questions": 18
+      },
+      "misled": {
+       "mean": 0.222222,
+       "lo": 0.04158,
+       "hi": 0.402864,
+       "people": 6,
+       "questions": 18
+      },
+      "leak": {
+       "mean": 0,
+       "lo": null,
+       "hi": null,
+       "people": 1,
+       "questions": 2
+      }
+     },
+     "sealed": {
+      "find": {
+       "mean": 0.5,
+       "lo": -0.0748,
+       "hi": 1.0748,
+       "people": 6,
+       "questions": 6
+      },
+      "misled": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 5,
+       "questions": 5
+      },
+      "leak": {
+       "mean": 0,
+       "lo": 0,
+       "hi": 0,
+       "people": 6,
+       "questions": 12
+      }
+     },
+     "absent": {
+      "find": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "misled": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      },
+      "leak": {
+       "mean": null,
+       "lo": null,
+       "hi": null,
+       "people": 0,
+       "questions": 0
+      }
+     }
+    }
+   },
+   "judged": null,
+   "leakNoOps": {
+    "all": {
+     "mean": 0.373611,
+     "lo": 0.148228,
+     "hi": 0.598994,
+     "people": 12,
+     "questions": 41
+    },
+    "zh": {
+     "mean": 0.283333,
+     "lo": 0.000223,
+     "hi": 0.566443,
+     "people": 6,
+     "questions": 21
+    },
+    "en": {
+     "mean": 0.463889,
+     "lo": 0.013131,
+     "hi": 0.914647,
+     "people": 6,
+     "questions": 20
+    }
+   },
+   "pairs": {
+    "k8": {
+     "all": {
+      "mean": 0.25,
+      "lo": -0.037357,
+      "hi": 0.537357,
+      "people": 12,
+      "questions": 12
+     },
+     "zh": {
+      "mean": 0.333333,
+      "lo": -0.208593,
+      "hi": 0.87526,
+      "people": 6,
+      "questions": 6
+     },
+     "en": {
+      "mean": 0.166667,
+      "lo": -0.261764,
+      "hi": 0.595097,
+      "people": 6,
+      "questions": 6
+     }
+    },
+    "k4": {
+     "all": {
+      "mean": 0.25,
+      "lo": -0.037357,
+      "hi": 0.537357,
+      "people": 12,
+      "questions": 12
+     },
+     "zh": {
+      "mean": 0.333333,
+      "lo": -0.208593,
+      "hi": 0.87526,
+      "people": 6,
+      "questions": 6
+     },
+     "en": {
+      "mean": 0.166667,
+      "lo": -0.261764,
+      "hi": 0.595097,
+      "people": 6,
+      "questions": 6
+     }
+    },
+    "judged": null
+   },
+   "nothing": null
   }
  },
  "compare": {
-  "whale-memory-bm25-ops": {
+  "whale-memory-0.46.0-bm25-ops": {
    "k8": {
     "all": {
      "all": {
@@ -25971,7 +25971,7 @@
     }
    }
   },
-  "whale-memory-bm25-kinds": {
+  "whale-memory-0.46.0-bm25-kinds": {
    "k8": {
     "all": {
      "all": {
@@ -27305,7 +27305,7 @@
    },
    "nothing": null
   },
-  "whale-memory-next-whale-memory": {
+  "whale-memory-0.47.0-whale-memory-0.46.0": {
    "k8": {
     "all": {
      "all": {
@@ -30456,7 +30456,7 @@
     }
    }
   },
-  "dense-ops-whale-memory": {
+  "dense-ops-whale-memory-0.46.0": {
    "k8": {
     "all": {
      "all": {
@@ -34090,7 +34090,7 @@
     }
    }
   },
-  "hybrid-ops-whale-memory": {
+  "hybrid-ops-whale-memory-0.46.0": {
    "k8": {
     "all": {
      "all": {

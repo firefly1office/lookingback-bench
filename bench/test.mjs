@@ -12,7 +12,8 @@ import { create as random } from './systems/random.mjs'
 import { create as recent } from './systems/recent.mjs'
 
 const here = import.meta.dirname, tools = process.env.BENCH_TOOLS ?? join(here, '../tools'), equal = assert.deepStrictEqual, RealDate = Date
-const library = existsSync(join(process.env.WHALE_MEMORY ?? join(here, 'lib-whale-memory'), 'packages/core/index.js')), skip = library ? false : 'whale-memory is not here'
+const library = [process.env.WHALE_MEMORY, ...['0.47.0', '0.46.0'].map((v) => join(here, `lib-whale-memory-${v}/node_modules/whale-memory-core`))].find((copy) => copy && existsSync(copy)), skip = library ? false : 'whale-memory is not here'
+if (library) process.env.WHALE_MEMORY = library
 const [whale, whaleRecall, whaleHybrid] = await Promise.all(['whale-memory', 'whale-memory-recall', 'whale-memory-hybrid'].map(async (name) => library && (await import(`./systems/${name}.mjs`)).create))
 let dir
 beforeEach(() => {
@@ -255,14 +256,17 @@ test('whale-memory: sealed, erased, a later note on something imagined, who told
   }
 })
 
-test('whale-memory-next is the copy WHALE_MEMORY_NEXT names, and stops when nothing is named', () => {
+test('the library is the copy WHALE_MEMORY names, a package or a checkout, and it stops when nothing is named; --as is what the results are called', () => {
   save('data/zh90/events.jsonl', [])
   save('data/zh90/questions.jsonl', [question(1, 3)])
-  save('next/packages/core/index.js', 'console.log("the next one"); export const selfExperience = {}, imagined = {}, eraseExperience = 0, searchMemory = () => ({ items: [] })')
-  save('next/package.json', '{ "type": "module" }')
-  const good = run('whale-memory-next', 'data', [], { WHALE_MEMORY: join(dir, 'nowhere'), WHALE_MEMORY_NEXT: join(dir, 'next') })
-  equal([good.status, good.stdout.trim()], [0, 'the next one'], good.stderr)
-  assert.match(run('whale-memory-next', 'data', [], { WHALE_MEMORY_NEXT: '' }).stderr, /set WHALE_MEMORY_NEXT/)
+  for (const [copy, index] of [['package', 'index.js'], ['checkout', 'packages/core/index.js']]) {
+    save(`${copy}/package.json`, '{ "type": "module" }')
+    save(`${copy}/${index}`, `console.log("the ${copy}"); export const selfExperience = {}, imagined = {}, eraseExperience = 0, searchMemory = () => ({ items: [] })`)
+    const good = run('whale-memory', 'data', ['--as', copy], { WHALE_MEMORY: join(dir, copy) })
+    equal([good.status, good.stdout.trim()], [0, `the ${copy}`], good.stderr)
+  }
+  equal(readdirSync(join(dir, 'runs')).sort(), ['checkout', 'package'])
+  assert.match(run('whale-memory', 'data', [], { WHALE_MEMORY: '' }).stderr, /set WHALE_MEMORY/)
 })
 
 test('any mix of sealing, unsealing and erasing: nothing hidden comes back, nothing visible is missing', () => {

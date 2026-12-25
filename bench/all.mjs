@@ -8,18 +8,20 @@ import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { markdown } from './score.mjs'
 
-const here = import.meta.dirname, next = !!process.env.WHALE_MEMORY_NEXT, dense = !!process.env.DENSE_VECTORS
-const whale = existsSync(join(process.env.WHALE_MEMORY ?? join(here, 'lib-whale-memory'), 'packages/core/index.js'))
+const here = import.meta.dirname, dense = !!process.env.DENSE_VECTORS, own = process.env.WHALE_MEMORY
+const lib = (version) => join(here, `lib-whale-memory-${version}/node_modules/whale-memory-core`), VERSIONS = ['0.46.0', '0.47.0'], installed = VERSIONS.filter((v) => existsSync(lib(v)))
+// Each row: what it is called, the file in systems/, and for whale-memory the copy of the library
 const SYSTEMS = [
-  'oracle', 'random', 'recent', 'bm25', 'bm25-ops', 'bm25-kinds', 'bm25-recency', ...(dense ? ['dense-ops', 'hybrid-ops'] : []),
-  ...(whale ? ['whale-memory', 'whale-memory-recall', 'whale-memory-hybrid'] : []), ...(next ? ['whale-memory-next'] : [])
+  ...['oracle', 'random', 'recent', 'bm25', 'bm25-ops', 'bm25-kinds', 'bm25-recency', ...(dense ? ['dense-ops', 'hybrid-ops'] : [])].map((name) => [name, name]),
+  ...installed.flatMap((v) => ['', ...(v === '0.46.0' ? ['-recall', '-hybrid'] : [])].map((kind) => [`whale-memory-${v}${kind}`, 'whale-memory' + kind, lib(v)])),
+  ...(own ? [['whale-memory', 'whale-memory', own]] : [])
 ]
 const COMPARE = [
-  ...(whale ? ['whale-memory,bm25-ops'] : []), // the main comparison, picked before anything was run
-  ...(whale ? ['whale-memory,bm25-kinds'] : []), // added later: both of these use the labels
-  ...(whale && next ? ['whale-memory-next,whale-memory'] : []),
-  ...(dense ? ['dense-ops', 'hybrid-ops'].flatMap((a) => ['bm25-ops', ...(whale ? ['whale-memory'] : [])].map((b) => `${a},${b}`)) : []) // added later, with these two systems
-]
+  'whale-memory-0.46.0,bm25-ops', // the main comparison, picked before anything was run
+  'whale-memory-0.46.0,bm25-kinds', // added later: both of these use the labels
+  'whale-memory-0.47.0,whale-memory-0.46.0', 'whale-memory,whale-memory-0.47.0',
+  ...['dense-ops', 'hybrid-ops'].flatMap((a) => ['bm25-ops', 'whale-memory-0.46.0'].map((b) => `${a},${b}`)) // added later, with these two systems
+].filter((two) => two.split(',').every((name) => SYSTEMS.some((s) => s[0] === name)))
 
 const s = { type: 'string' }, { data, keys, out, judged, lang } = parseArgs({ options: { data: s, keys: s, out: s, judged: s, lang: { type: 'string', default: 'en' } } }).values
 if (!data || !keys || !out || !['en', 'zh'].includes(lang)) { console.error('need --data, --keys and --out; --lang is en or zh'); process.exit(1) }
@@ -34,11 +36,11 @@ const name = process.env.PYTHON ?? 'python', [python, ...first] = existsSync(nam
 if (spawnSync(python, [...first, '-c', 'import sys; sys.exit(sys.version_info < (3, 10))']).status !== 0) { console.error(`The second scorer needs Python 3.10 or later, and "${name}" does not start one. Set PYTHON to the command that does, see docs/systems.md`); process.exit(1) }
 
 mkdirSync(out, { recursive: true })
-if (!whale) console.log('whale-memory is not here, so its rows are left out')
+for (const v of VERSIONS) if (!installed.includes(v)) console.log(`whale-memory ${v} is not here, so it is left out`)
 if (!dense) console.log('DENSE_VECTORS is not set, so dense-ops and hybrid-ops are left out')
-for (const system of SYSTEMS) {
-  console.log('running', system)
-  for (const [name, more] of [['runs', []], ['runs-no-ops', ['--no-ops']]]) must(process.execPath, [join(here, 'run.mjs'), '--data', data, '--system', system, '--out', join(out, name), ...more], { ORACLE_KEYS: resolve(keys) })
+for (const [name, file, copy] of SYSTEMS) {
+  console.log('running', name)
+  for (const [dir, more] of [['runs', []], ['runs-no-ops', ['--no-ops']]]) must(process.execPath, [join(here, 'run.mjs'), '--data', data, '--system', file, '--as', name, '--out', join(out, dir), ...more], { ORACLE_KEYS: resolve(keys), ...(copy && { WHALE_MEMORY: copy }) })
 }
 const args = ['--data', data, '--keys', keys, '--runs', join(out, 'runs'), '--runs-no-ops', join(out, 'runs-no-ops'), ...(judged ? ['--judged', judged] : []), ...COMPARE.flatMap((two) => ['--compare', two]), '--out']
 must(process.execPath, [join(here, 'score.mjs'), ...args, join(out, 'scores.json')])

@@ -72,6 +72,8 @@ These rules were pushed at 19:30 (commit `c66f93a`) and the result came later, s
 
 Compared with the first draft, only `now` changed: −5.6 (−19.8 to 8.7). English is the same for all three versions: `then` 66.7, `now` 22.2, `path` 0.0, `real` 80.6, `whose` 77.8, `which` 77.8, `sealed` 33.3. The eighth kind, `absent`, has nothing to find, so this layer has no number for it. With 6 to 18 questions per kind, do not read anything into a single one.
 
+0.47.0 was released later the same day, and the two files in it have the ids given above. The tables in this repository now call the two versions `whale-memory` 0.46.0 and `whale-memory` 0.47.0; until the release, the second was `whale-memory` (next).
+
 The sealed half has now been used twice. The next time is the third, and will be called that.
 
 ---
@@ -147,5 +149,7 @@ The sealed half has now been used twice. The next time is the third, and will be
 | 封存与撤回 | 66.7 | 66.7 | 66.7 | 0.0 |
 
 跟头一版不同的只有「现在」这一类：−5.6（−19.8～8.7）。英文三版都一样：当时 66.7，现在 22.2，怎么变的 0.0，真发生了吗 80.6，谁的事 77.8，哪一次 77.8，封存与撤回 33.3。第八类「没有的事」没有东西可找，这一层没有数。一类只有 6～18 题，别拿单独一类的数当结论。
+
+0.47.0 当天晚些时候发布，里面那两个文件的号跟上面写的一样。这两版现在在表里叫 `whale-memory` 0.46.0 和 `whale-memory` 0.47.0；后一个在发布以前叫 `whale-memory`（下一版）。
 
 封存那一半已经用过两次。下回再用就是第 3 次，也会照这样写在这里。
