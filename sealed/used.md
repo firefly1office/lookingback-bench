@@ -98,7 +98,33 @@ Written down at 00:13 (UTC+8) and published here before the run:
 - **Reported, but no condition**: `dense-ops` with the same vectors; misled; the eight kinds; how far it is from 0.47.0 and from `dense-ops`, with the intervals.
 - **If it breaks off** before every question is answered, that is written here too. No scores are computed until all the answers are in.
 
-The sealed half has been used twice so far. The third time is the one described above; it has not been run yet.
+These rules were pushed at 00:16 (commit `82e8ace`) and the result came later. Every sealed file was first checked against [`SHA256SUMS`](SHA256SUMS). It ran once, at 00:21; the row for 0.47.0 is the answers from the second run. The two scorers agree on all 5,908 values.
+
+| Found all, first eight | Chinese | English | Together |
+|---|---:|---:|---:|
+| `whale-memory` 0.47.0 | 79.4 | 55.1 | 67.2 |
+| prepared for 0.48.0, without vectors | 79.4 | 55.1 | 67.2 |
+| prepared for 0.48.0, with vectors | 85.9 | 71.3 | 78.6 |
+| `dense-ops`, same vectors | 83.0 | 72.4 | 77.7 |
+
+- **Passed**, all four. Without vectors, all 288 questions got exactly the same ids as with 0.47.0. Nothing leaked in either. With vectors it is 11.4 points above 0.47.0, and neither language is lower.
+- With vectors, minus 0.47.0 (95% intervals): +6.5 (2.2 to 10.9) points in Chinese, +16.2 (9.2 to 23.3) in English, +11.4 (6.7 to 16.1) together. On the public half, where "half each" was picked, the gain is larger: +11.8, +25.5 and +18.6.
+- With vectors, minus `dense-ops`: +2.9 (−3.4 to 9.3) in Chinese, −1.1 (−8.2 to 6.0) in English, +0.9 (−3.2 to 5.0) together; none of the three can be told apart from no difference.
+- Misled, both languages together: 12.5 with 0.47.0, 10.1 with vectors, 13.9 for `dense-ops`. With vectors minus 0.47.0 that is −2.4 (−6.8 to 2.0), which cannot be told apart from no difference either.
+
+| Found all, by kind | Chinese, 0.47.0 | with vectors | English, 0.47.0 | with vectors | Difference, together |
+|---|---:|---:|---:|---:|---:|
+| `then` | 88.9 | 100.0 | 66.7 | 88.9 | +16.7 (5.6 to 27.7) |
+| `now` | 66.7 | 77.8 | 22.2 | 38.9 | +13.9 (−2.9 to 30.7) |
+| `path` | 8.3 | 8.3 | 0.0 | 8.3 | +4.2 (−5.0 to 13.3) |
+| `real` | 100.0 | 100.0 | 80.6 | 94.4 | +6.9 (−3.6 to 17.5) |
+| `whose` | 100.0 | 100.0 | 77.8 | 88.9 | +5.6 (−2.7 to 13.8) |
+| `which` | 94.4 | 100.0 | 77.8 | 94.4 | +11.1 (0.7 to 21.5) |
+| `sealed` | 66.7 | 100.0 | 33.3 | 66.7 | +33.3 (2.0 to 64.6) |
+
+With 6 to 18 questions per kind and language, do not read anything into a single one. `absent` has nothing to find, so this layer has no number for it.
+
+The sealed half has now been used three times. The next time is the fourth, and will be called that.
 
 ---
 
@@ -200,4 +226,30 @@ The sealed half has been used twice so far. The third time is the one described 
 - **另外报、不当门槛**：同一份向量的 `dense-ops`，带偏率，八类各自的数，跟 0.47.0、跟 `dense-ops` 各差多少，带区间。
 - **要是半路断了**，没答完全部的题，也写在这里。答齐以前不算分。
 
-封存那一半到现在用过两次。第 3 次就是上面写的这一次，还没有跑。
+规矩 00:16 推上来（提交 `82e8ace`），成绩在它后面。先拿 [`SHA256SUMS`](SHA256SUMS) 核过，封存的文件一个没换。00:21 跑，只跑了这一遍；0.47.0 那行用的是第 2 次交的，没有重跑。两份算分 5,908 个数全一样。
+
+| 前 8 条的找齐率 | 中文 | 英文 | 合起来 |
+|---|---:|---:|---:|
+| `whale-memory` 0.47.0 | 79.4 | 55.1 | 67.2 |
+| 准备发的 0.48.0，不给向量 | 79.4 | 55.1 | 67.2 |
+| 准备发的 0.48.0，给向量 | 85.9 | 71.3 | 78.6 |
+| `dense-ops`，同一份向量 | 83.0 | 72.4 | 77.7 |
+
+- **过了**，四样都过。不给向量，288 题交的跟 0.47.0 完全一样；给不给都没有漏出；给了向量，合起来比 0.47.0 高 11.4 点，中文、英文都没有变低。
+- 给了向量的减 0.47.0（95% 区间）：中文 +6.5（2.2～10.9），英文 +16.2（9.2～23.3），合起来 +11.4（6.7～16.1）。「各占一半」就是在公开那一半上挑的，在那边多得更多：+11.8、+25.5、+18.6。
+- 给了向量的减 `dense-ops`：中文 +2.9（−3.4～9.3），英文 −1.1（−8.2～6.0），合起来 +0.9（−3.2～5.0），都分不出高下。
+- 带偏率，中文英文合起来：0.47.0 是 12.5，给了向量 10.1，`dense-ops` 13.9。给了向量的减 0.47.0 是 −2.4（−6.8～2.0），也分不出高下。
+
+| 找齐率，按类分 | 中文 0.47.0 | 给向量 | 英文 0.47.0 | 给向量 | 合起来差多少 |
+|---|---:|---:|---:|---:|---:|
+| 当时 | 88.9 | 100.0 | 66.7 | 88.9 | +16.7（5.6～27.7） |
+| 现在 | 66.7 | 77.8 | 22.2 | 38.9 | +13.9（−2.9～30.7） |
+| 怎么变的 | 8.3 | 8.3 | 0.0 | 8.3 | +4.2（−5.0～13.3） |
+| 真发生了吗 | 100.0 | 100.0 | 80.6 | 94.4 | +6.9（−3.6～17.5） |
+| 谁的事 | 100.0 | 100.0 | 77.8 | 88.9 | +5.6（−2.7～13.8） |
+| 哪一次 | 94.4 | 100.0 | 77.8 | 94.4 | +11.1（0.7～21.5） |
+| 封存与撤回 | 66.7 | 100.0 | 33.3 | 66.7 | +33.3（2.0～64.6） |
+
+一种话的一类只有 6～18 题，别拿单独一类的数当结论。「没有的事」没有东西可找，这一层没有数。
+
+封存那一半已经用过三次。下回再用就是第 4 次，也会照这样写在这里。
