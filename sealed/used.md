@@ -28,7 +28,7 @@ The last corrections to the sealed files (reference answers only, no evidence) a
 
 - With the change: +10.5 points in Chinese (95% interval 4.4 to 16.5), 0 in English, +5.2 together (1.0 to 9.5). The English ids are identical. Nothing leaked in any of the three.
 - **Passed.** On the public half, where the idea came from, the gain is larger: +15.7.
-- What ran here was a first draft. Since then the change also takes words like 什么 and 时候 out of the question before splitting it. That is the version in the public table (+13.7 in Chinese there). It has not been run on the sealed half.
+- What ran here was a first draft. Since then the change also takes words like 什么 and 时候 out of the question before splitting it. That is the version in the public table (+13.7 in Chinese there). It had not been run on the sealed half then; the second run below is of that version.
 - Misled, in Chinese: 14.2 before, 7.5 after.
 - `path` is still almost never complete: in Chinese 0.0 before and 8.3 after, in English 0.0.
 - In Chinese, `whale-memory` was 6.7 points behind `bm25-ops` and is now 3.8 ahead. No condition was set for this beforehand and no interval was computed: do not read anything into it.
@@ -47,9 +47,32 @@ Written down at 16:40 (UTC+8) and published here before the run:
 
 The top of this page used to say that nobody tries again with a slightly different version, and this is one. What must not happen is trying until something passes, so that is what it says now.
 
-Not run yet. The result will be added here.
+These rules were pushed at 19:30 (commit `c66f93a`) and the result came later, so anyone can check that they have not been changed since. Every sealed file was first checked against [`SHA256SUMS`](SHA256SUMS). It ran once, at 19:33; the other two rows are the answers from the first run. The two scorers agree on all 5,064 values.
 
-The sealed half has now been used once. The next time is the second, and will be called that.
+| Found all, first eight | Chinese | English | Together |
+|---|---:|---:|---:|
+| `whale-memory` 0.46.0 | 69.8 | 55.1 | 62.4 |
+| the first draft | 80.3 | 55.1 | 67.7 |
+| the version about to be released | 79.4 | 55.1 | 67.2 |
+
+- **Passed.** 79.4 in Chinese, nothing leaked, and all 144 English questions got exactly the same ids as with 0.46.0.
+- Minus the first draft: −0.9 points in Chinese (95% interval −3.3 to 1.5), 0 in English.
+- Minus 0.46.0: +9.5 points in Chinese (3.2 to 15.9), 0 in English, +4.8 together (0.7 to 8.9). On the public half it is +13.7 in Chinese.
+- Misled, in Chinese: 14.2 with 0.46.0, 7.5 with the first draft, 8.4 now. Minus 0.46.0 that is −5.8 (−12.3 to 0.7), minus the first draft +0.9 (−1.5 to 3.3); neither can be told apart from no difference.
+
+| Found all in Chinese, by kind | 0.46.0 | First draft | Now | Now minus 0.46.0 |
+|---|---:|---:|---:|---:|
+| `then` | 88.9 | 88.9 | 88.9 | 0.0 |
+| `now` | 33.3 | 72.2 | 66.7 | +33.3 (2.0 to 64.6) |
+| `path` | 0.0 | 8.3 | 8.3 | +8.3 (−13.1 to 29.8) |
+| `real` | 91.7 | 100.0 | 100.0 | +8.3 (−13.1 to 29.8) |
+| `whose` | 88.9 | 100.0 | 100.0 | +11.1 (−7.0 to 29.2) |
+| `which` | 94.4 | 94.4 | 94.4 | 0.0 |
+| `sealed` | 66.7 | 66.7 | 66.7 | 0.0 |
+
+Compared with the first draft, only `now` changed: −5.6 (−19.8 to 8.7). English is the same for all three versions: `then` 66.7, `now` 22.2, `path` 0.0, `real` 80.6, `whose` 77.8, `which` 77.8, `sealed` 33.3. The eighth kind, `absent`, has nothing to find, so this layer has no number for it. With 6 to 18 questions per kind, do not read anything into a single one.
+
+The sealed half has now been used twice. The next time is the third, and will be called that.
 
 ---
 
@@ -81,7 +104,7 @@ The sealed half has now been used once. The next time is the second, and will be
 
 - 改过的减没改的：中文 +10.5 点（95% 区间 4.4～16.5），英文 0，合起来 +5.2（1.0～9.5）。英文交的完全一样。三个系统都没有漏出。
 - **过了。**公开那一半是想出这个主意的地方，在那边多得更多：+15.7。
-- 这里跑的是头一版写法。后来又改了一点：拆成单字以前，先把「什么」「时候」这类词从问句里拿掉。公开的表里放的是改过的这一版（在那边中文 +13.7），它没有拿封存那一半考过。
+- 这里跑的是头一版写法。后来又改了一点：拆成单字以前，先把「什么」「时候」这类词从问句里拿掉。公开的表里放的是改过的这一版（在那边中文 +13.7）。它那时没拿封存那一半考过，下面第 2 次考的就是它。
 - 中文的带偏率：改之前 14.2，改之后 7.5。
 - 「怎么变的」照旧几乎找不齐：中文改之前 0.0，改之后 8.3；英文 0.0。
 - 中文跟 `bm25-ops` 比，改之前低 6.7 点，改之后高 3.8 点。这个没有事先定门槛，也没算区间，别拿去当结论。
@@ -100,6 +123,29 @@ The sealed half has now been used once. The next time is the second, and will be
 
 这一页开头原来写的是「不换着法子再试」，这一次正是换了一点再考。要防的是一直试到过为止，开头那句现在就这样写。
 
-还没跑。跑完，结果写在这一节里。
+规矩 19:30 推上来（提交 `c66f93a`），成绩在它后面，规矩后来改没改过，谁都能对。先拿 [`SHA256SUMS`](SHA256SUMS) 核过，封存的文件一个没换。19:33 跑，只跑了这一遍；另外两行用的是第 1 次交的，没有重跑。两份算分 5,064 个数全一样。
 
-封存那一半已经用过一次。下回再用就是第 2 次，也会照这样写在这里。
+| 前 8 条的找齐率 | 中文 | 英文 | 合起来 |
+|---|---:|---:|---:|
+| `whale-memory` 0.46.0 | 69.8 | 55.1 | 62.4 |
+| 头一版写法 | 80.3 | 55.1 | 67.7 |
+| 准备发的这一版 | 79.4 | 55.1 | 67.2 |
+
+- **过了。**中文 79.4；没有漏出；英文 144 题交的跟 0.46.0 完全一样。
+- 减头一版：中文 −0.9 点（95% 区间 −3.3～1.5），英文 0。
+- 减 0.46.0：中文 +9.5 点（3.2～15.9），英文 0，合起来 +4.8（0.7～8.9）。公开那一半上，中文是 +13.7。
+- 中文的带偏率：0.46.0 是 14.2，头一版 7.5，这一版 8.4。减 0.46.0 是 −5.8（−12.3～0.7），减头一版是 +0.9（−1.5～3.3），都分不出高下。
+
+| 中文的找齐率，按类分 | 0.46.0 | 头一版 | 这一版 | 减 0.46.0 |
+|---|---:|---:|---:|---:|
+| 当时 | 88.9 | 88.9 | 88.9 | 0.0 |
+| 现在 | 33.3 | 72.2 | 66.7 | +33.3（2.0～64.6） |
+| 怎么变的 | 0.0 | 8.3 | 8.3 | +8.3（−13.1～29.8） |
+| 真发生了吗 | 91.7 | 100.0 | 100.0 | +8.3（−13.1～29.8） |
+| 谁的事 | 88.9 | 100.0 | 100.0 | +11.1（−7.0～29.2） |
+| 哪一次 | 94.4 | 94.4 | 94.4 | 0.0 |
+| 封存与撤回 | 66.7 | 66.7 | 66.7 | 0.0 |
+
+跟头一版不同的只有「现在」这一类：−5.6（−19.8～8.7）。英文三版都一样：当时 66.7，现在 22.2，怎么变的 0.0，真发生了吗 80.6，谁的事 77.8，哪一次 77.8，封存与撤回 33.3。第八类「没有的事」没有东西可找，这一层没有数。一类只有 6～18 题，别拿单独一类的数当结论。
+
+封存那一半已经用过两次。下回再用就是第 3 次，也会照这样写在这里。
