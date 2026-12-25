@@ -74,7 +74,31 @@ Compared with the first draft, only `now` changed: −5.6 (−19.8 to 8.7). Engl
 
 0.47.0 was released later the same day, and the two files in it have the ids given above. The tables in this repository now call the two versions `whale-memory` 0.46.0 and `whale-memory` 0.47.0; until the release, the second was `whale-memory` (next).
 
-The sealed half has now been used twice. The next time is the third, and will be called that.
+## 3. 2026-12-26: searching by meaning as well
+
+Written down at 00:13 (UTC+8) and published here before the run:
+
+- **What is run**: the first layer, no language model, all twelve lives, scored by both programs. `whale-memory` as prepared for 0.48.0, which can rank by wording and by meaning, half each, if it is given vectors. It is run twice, without vectors and with them. The vectors come from bge-m3, made on the CPU with `tools/embed.py` from this repository. The library is used through its public entry points: `refreshVectors` before each question, then `searchMemory` with the vector of the question.
+- **Which version**: the search is in these seven files, given with the ids git computes from their content. If one of them is different in the release, even only in a comment, what changed will be written here, and the release will be run on the public half to see that it still returns the same ids.
+  - `packages/core/lib/search-core.js`: `b6c12c735d5927fe93ddcc6ada4d021479eee3a7`
+  - `packages/core/lib/search-tokens.js`: `fb6439291650006fd5d02e0adb9528d18b3e4259` (the same as in 0.47.0)
+  - `packages/core/lib/memory-search.js`: `92c33d81987ef0bac41c97fc0adb67090ce93ce0`
+  - `packages/core/lib/refresh-vectors.js`: `fe61f80e60e00bb9bbf353f171efbba609916272`
+  - `packages/core/lib/vector-file.js`: `2399debd6c95e82f42ee1a847166be33cec8e321`
+  - `packages/core/lib/embed-quiz.js`: `3e1c39d957854065ab9a37593bf4919f5edfdead`
+  - `packages/core/lib/embed-error.js`: `ac4b866df3172a3790bccee761c1e39d4b27d03c`
+- **Why**: with vectors, *found all* on the public half goes from 60.8 to 79.4 (Chinese 69.6 to 81.4, English 52.0 to 77.5). But "half each" was picked while looking at those questions and at one other set. On this half it has never been tried.
+- **Pass**: all four of these, with the first eight notes and rounded as in the table.
+  1. Without vectors, every question gets exactly the same ids as with 0.47.0.
+  2. Nothing leaks, with or without vectors.
+  3. With vectors, *found all* for both languages together is at least 5.0 points above 0.47.0, which has 67.2 here.
+  4. With vectors, neither language on its own is more than 3.0 points below 0.47.0.
+- **How hard that is**: if the gain carries over from the public half in full, about +14 is to be expected here and it passes almost surely. If only half of it does, it fails about one time in four. If there is no gain, it fails.
+- **If it does not pass**: searching by meaning is not released, and that is what gets written here. No other way of mixing the two is tried on this half.
+- **Reported, but no condition**: `dense-ops` with the same vectors; misled; the eight kinds; how far it is from 0.47.0 and from `dense-ops`, with the intervals.
+- **If it breaks off** before every question is answered, that is written here too. No scores are computed until all the answers are in.
+
+The sealed half has been used twice so far. The third time is the one described above; it has not been run yet.
 
 ---
 
@@ -152,4 +176,28 @@ The sealed half has now been used twice. The next time is the third, and will be
 
 0.47.0 当天晚些时候发布，里面那两个文件的号跟上面写的一样。这两版现在在表里叫 `whale-memory` 0.46.0 和 `whale-memory` 0.47.0；后一个在发布以前叫 `whale-memory`（下一版）。
 
-封存那一半已经用过两次。下回再用就是第 3 次，也会照这样写在这里。
+## 第 3 次，2026-12-26：也按意思找
+
+00:13（UTC+8）写下，先公开在这里，再跑：
+
+- **跑什么**：第一层，不用大模型，12 个人全跑，两份程序都算。跑 `whale-memory` 准备发成 0.48.0 的那一版：给它向量，它就让字面、意思各占一半来排先后。跑两遍，一遍不给向量，一遍给。向量用 bge-m3 算，就用这个仓库里的 `tools/embed.py`，只用 CPU。走的都是库的公开入口：每次提问以前先 `refreshVectors`，再把问句的向量交给 `searchMemory`。
+- **是哪一版**：管检索的是下面七个文件，后面是 git 按内容给它们算的号。发出去的那一版里，要是有哪个不一样了，哪怕只改了注释，也在这里写明改了什么，并且拿发出去的那一版把公开那一半再跑一遍，看交的是不是还一样。
+  - `packages/core/lib/search-core.js`：`b6c12c735d5927fe93ddcc6ada4d021479eee3a7`
+  - `packages/core/lib/search-tokens.js`：`fb6439291650006fd5d02e0adb9528d18b3e4259`（跟 0.47.0 一样）
+  - `packages/core/lib/memory-search.js`：`92c33d81987ef0bac41c97fc0adb67090ce93ce0`
+  - `packages/core/lib/refresh-vectors.js`：`fe61f80e60e00bb9bbf353f171efbba609916272`
+  - `packages/core/lib/vector-file.js`：`2399debd6c95e82f42ee1a847166be33cec8e321`
+  - `packages/core/lib/embed-quiz.js`：`3e1c39d957854065ab9a37593bf4919f5edfdead`
+  - `packages/core/lib/embed-error.js`：`ac4b866df3172a3790bccee761c1e39d4b27d03c`
+- **为什么考**：给了向量，公开那一半的找齐率从 60.8 到 79.4（中文 69.6 到 81.4，英文 52.0 到 77.5）。可「各占一半」是看着那些题、外加另一套题挑出来的，封存这一半没拿它考过。
+- **怎样算过**：四样都要，都看前 8 条，跟表里一样取一位小数。
+  1. 不给向量，每一题交的跟 0.47.0 完全一样。
+  2. 给不给向量，漏出率都是 0。
+  3. 给了向量，中文英文合起来的找齐率比 0.47.0 高 5.0 点或更多（它在这一半是 67.2）。
+  4. 给了向量，中文、英文单看，哪一种都不比 0.47.0 低 3.0 点以上。
+- **这个门槛有多难**：公开那一半的好处要是全带过来，这边大约多 14 点，差不多一定过；只带过来一半，四次里约有一次过不了；没有好处，就过不了。
+- **不过怎么办**：按意思找不发，照实写在这里。不拿别的合法在这一半上再试。
+- **另外报、不当门槛**：同一份向量的 `dense-ops`，带偏率，八类各自的数，跟 0.47.0、跟 `dense-ops` 各差多少，带区间。
+- **要是半路断了**，没答完全部的题，也写在这里。答齐以前不算分。
+
+封存那一半到现在用过两次。第 3 次就是上面写的这一次，还没有跑。
