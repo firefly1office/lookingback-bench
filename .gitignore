@@ -1,0 +1,11 @@
+# What the commands in the README and the docs write
+/runs*/
+/out*/
+/scores*.json
+/vectors*.jsonl
+/bge-m3/
+# The whale-memory library, see docs/systems.md
+/bench/lib-whale-memory*/
+# Left behind by a test that was interrupted
+tmp-*/
+__pycache__/

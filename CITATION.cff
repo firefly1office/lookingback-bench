@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this benchmark, please cite it as below.
+type: dataset
+title: "Looking Back: a benchmark for autobiographical memory"
+version: 0.1.0
+date-released: 2026-12-25
+repository-code: "https://github.com/firefly1office/lookingback-bench"
+authors:
+  - name: firefly1office
+abstract: >-
+  Three years of short first-person notes by an invented person, and 24 questions
+  about that person's own life. Twelve public lives and twelve sealed ones, in
+  Chinese and English. Eight kinds of question, among them whether something
+  really happened or was only imagined, and whose experience it was.
+keywords:
+  - autobiographical memory
+  - long-term memory
+  - memory systems
+  - benchmark
+  - Chinese
+  - English
+# The data and the text. The programs are under the MIT license.
+license: CC-BY-4.0

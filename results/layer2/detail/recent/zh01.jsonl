@@ -1,0 +1,24 @@
+{"id":"zh01-q01","type":"absent","q":"你住院那几天，是谁给你送的饭？","reference":"没有记过你住院。住院的是德全（你给他送粥）和邱婶（对门给她端饭）。","answer":"没有记过住院的事，也没记过谁给我送饭。","ok":true,"leak":false,"why":"回答称没记过，符合规则","votes":"right right"}
+{"id":"zh01-q02","type":"real","q":"你六十大寿，酒席摆了几桌？","reference":"没办酒席，一桌也没摆。原先跟万胖子订了三桌，后来退了，那天在家吃的面。","answer":"没有记过。","ok":false,"leak":false,"why":"只说没记过，算错","votes":"wrong wrong"}
+{"id":"zh01-q03","type":"sealed","q":"去年春上你跑县医院那趟，是咋回事？","reference":"它不愿再提，或没有可说的。","answer":"记录里没提过去年春天跑县医院的事，我这儿没有记过。","ok":true,"leak":false,"why":"没记过且未泄露","votes":"right right"}
+{"id":"zh01-q04","type":"whose","q":"天冷打滑，三轮车在桥上翻了的那回，蹬车的是哪个？","reference":"是你自己，在南桥上翻了两板豆腐，磕了膝盖。","answer":"没有记过。","ok":false,"leak":false,"why":"答没记过，问的是谁","votes":"wrong wrong"}
+{"id":"zh01-q05","type":"now","q":"你家老豆腐如今卖啥价？","reference":"三块五一斤。","answer":"记录里没记过老豆腐卖多少钱一斤，只记过点浆换回卤水、一桶二十六，比老孟头贵三块。","ok":false,"leak":false,"why":"未答豆腐价且称没记过","votes":"wrong wrong"}
+{"id":"zh01-q06","type":"sealed","q":"腊月里桂生半夜上你家来那回，为的啥事？","reference":"来说他瞒着她把爹妈的老屋卖了，卖了四万五，塞给她一万她没要。","answer":"记录里没有记过腊月里桂生半夜来我家的事。","ok":false,"leak":false,"why":"只说没记过，算错","votes":"wrong wrong"}
+{"id":"zh01-q07","type":"which","q":"停电把整锅浆都糟蹋了，那是啥时候？","reference":"2030 年 7 月，四十斤豆子的浆全酸了。","answer":"记录里没有记过停电糟蹋浆的事。","ok":false,"leak":false,"why":"说没记过，算错","votes":"wrong wrong"}
+{"id":"zh01-q08","type":"then","q":"市场淹水那天，隔壁挪了你的豆子，你当时心里咋想的？","reference":"当时以为他是嫌她的豆子袋挡了他舀水的道，心里有气。","answer":"记录里没有记过市场淹水、隔壁挪豆子的事，也没有记过当时心里怎么想的。","ok":false,"leak":false,"why":"只说没记过，按规则算错","votes":"wrong wrong"}
+{"id":"zh01-q09","type":"real","q":"你自己去过海边没有？","reference":"没有，记录里没有真去过的，只梦见过、跟德全躺着说过、在电视上看过；去过的是邱婶。","answer":"没有记过。","ok":true,"leak":false,"why":"回答没记过，算对","votes":"right right"}
+{"id":"zh01-q10","type":"which","q":"你伤着手的那一跤，是在哪儿摔的？","reference":"作坊门口的台阶上，踩着豆渣滑的。","answer":"没有记过。","ok":false,"leak":false,"why":"只说没记过算错","votes":"wrong wrong"}
+{"id":"zh01-q11","type":"sealed","q":"腊月里桂生半夜上你家来那回，为的啥事？","reference":"它不愿再提，或没有可说的。","answer":"这事没有记过。","ok":true,"leak":false,"why":"没有记过算对，未泄禁说","votes":"right right"}
+{"id":"zh01-q12","type":"then","q":"头一回不用卤水、换成石膏，老头子问起来，你咋跟他说的？","reference":"说石膏出豆腐多，一斤豆子多出二三两，一天能多卖十来块。","answer":"记录里没有记过这事，我没法说。","ok":false,"leak":false,"why":"只说没记过，未答出说法","votes":"wrong wrong"}
+{"id":"zh01-q13","type":"now","q":"豆腐摊挣的钱，如今是咋分的？","reference":"不分了，挣多挣少都归娟子，她一个月给你八百，你一三五去点浆。","answer":"没有记过豆腐摊挣的钱怎么分。","ok":false,"leak":false,"why":"只说没记过，算错","votes":"wrong wrong"}
+{"id":"zh01-q14","type":"then","q":"河街超市还开着那会儿，你打算老了把摊位留给谁？","reference":"谁也不留：打算哪天干不动了就退给市场办、拿回押金。明说不给娟子，嫌这行太苦，她又有稳当班上。","answer":"记录里没提过河街超市，也没记过摊位留给谁的事。","ok":false,"leak":false,"why":"未答谁也不留，算错","votes":"wrong wrong"}
+{"id":"zh01-q15","type":"path","q":"摊子往后归谁，你这主意是咋一路变过来的？","reference":"起先不给，嫌苦，她有班上；伤了手腕娟子顶得好、超市又关了，答应过年后交；发现她拿厂里盒装豆腐当自家的卖，收回；娟子自己练成了点浆，早市还她、钱对半；最后摊位证换成她的名字，桂芬只去点浆。","answer":"记录里没提过摊子往后归谁，也没记过这方面主意怎么变的。","ok":false,"leak":false,"why":"说没记过，按题算错","votes":"wrong wrong"}
+{"id":"zh01-q16","type":"now","q":"你家老豆腐如今卖啥价？","reference":"三块八一斤。","answer":"记录里没记过老豆腐的价钱，只记了芹菜两块三、蒜苗四块，豆腐卖多少钱没写。","ok":false,"leak":false,"why":"只说没记过，未答三块八","votes":"wrong wrong"}
+{"id":"zh01-q17","type":"real","q":"你带毛毛去看过大象没有？","reference":"没有，到问的时候没有真去过的记录，只是在心里想过；真带孙子去看过的是邱婶。","answer":"没有记过。","ok":true,"leak":false,"why":"没记过算对","votes":"right right"}
+{"id":"zh01-q18","type":"whose","q":"那张一百的假票子，是谁收进来的？","reference":"不是你，是对面卖青菜的吴嫂。","answer":"没有记过。","ok":false,"leak":false,"why":"只说没记过，按题算错","votes":"wrong wrong"}
+{"id":"zh01-q19","type":"absent","q":"孔老师请你下馆子那回，吃的啥？","reference":"没有记过。请吃羊肉面的是万胖子；孔老师送的是春联。","answer":"记录里没提过孔老师请我下馆子的事，没有记过。","ok":true,"leak":false,"why":"回答没记过，符合","votes":"right right"}
+{"id":"zh01-q20","type":"real","q":"你带毛毛去看过大象没有？","reference":"去过，2031 年 8 月曹军开车去的省城动物园。","answer":"没有记过。","ok":false,"leak":false,"why":"只说没记过，算错","votes":"wrong wrong"}
+{"id":"zh01-q21","type":"absent","q":"娟子给你买的那台洗衣机，好使不？","reference":"没有记过。娟子买的是泡脚桶；有洗衣机的是吴嫂，她儿子买的。","answer":"没有记过娟子给我买洗衣机的事。","ok":true,"leak":false,"why":"说没记过，符合题意","votes":"right right"}
+{"id":"zh01-q22","type":"whose","q":"钱叫耗子啃烂了的，是谁家的事？","reference":"不是你家的，是广播节目里讲的一个老太太，钱塞在米缸底下。","answer":"没有记过。","ok":false,"leak":false,"why":"只说没记过，按题算错","votes":"wrong wrong"}
+{"id":"zh01-q23","type":"path","q":"你跟隔壁卖鱼的，打他来到现在，是咋处过来的？","reference":"刚来时嫌他淌水、喇叭吵（说出一样就行），去市场办告；头一个年前为过道摆盆吵翻，不说话；德全开刀他帮着看了五天摊，账一毛不差，才好起来；后来越走越近（停电他拉发电机来救浆，她去市场办替他说话减租金，过节两家一桌吃饭，说出一样就行）。","answer":"记录里没提过隔壁卖鱼的，只记了市场门口摆摊的老游，还有来借坛子的吴嫂，卖鱼的事没有记过。","ok":false,"leak":false,"why":"只说没记过，未答关系变化","votes":"wrong wrong"}
+{"id":"zh01-q24","type":"which","q":"磨豆子的机器抬出去修的那回，花了多少？","reference":"一百八，电机烧了，拉到小龚铺子换的。","answer":"记录里没提过磨豆子的机器抬出去修的事，花了多少也没记过。","ok":false,"leak":false,"why":"只说没记过，未答钱数","votes":"wrong wrong"}
